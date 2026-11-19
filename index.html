@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Which Came First?</title>
+  <meta name="description" content="Two posters. One question. Which came first? A Bollywood, Hollywood, birthdays, science and tech timeline game." />
+  <meta name="theme-color" content="#120a24" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <!-- HOME -->
+  <main id="home" class="screen active">
+    <header class="hero">
+      <div class="logo">Which Came<br /><span>First?</span></div>
+      <p class="sub">Two picks. One timeline. Seven rounds that get nastier every step.</p>
+    </header>
+
+    <section>
+      <h2 class="label">1 · Pick a topic</h2>
+      <div id="topics" class="topics"></div>
+    </section>
+
+    <section>
+      <h2 class="label">2 · Pick your poison</h2>
+      <div id="modes" class="modes"></div>
+    </section>
+
+    <div class="cta-row">
+      <button id="play" class="btn primary big">Play ▶</button>
+      <button id="daily" class="btn ghost big">📅 Daily Challenge</button>
+    </div>
+    <p id="best" class="best"></p>
+    <p class="foot">Posters &amp; photos load live from Wikipedia · ← → keys work too</p>
+  </main>
+
+  <!-- GAME -->
+  <main id="game" class="screen">
+    <div class="topbar">
+      <button id="quit" class="icon-btn" aria-label="Back to menu">✕</button>
+      <div id="dots" class="dots"></div>
+      <div class="scorebox"><span id="streak" class="streak"></span><span id="score">0</span></div>
+    </div>
+
+    <div class="qhead">
+      <div id="tier" class="tier"></div>
+      <h1 id="question" class="question"></h1>
+    </div>
+    <div class="timer"><div id="timerbar"></div></div>
+
+    <div class="arena">
+      <button class="card" id="cardA" data-side="0"></button>
+      <div class="vs">VS</div>
+      <button class="card" id="cardB" data-side="1"></button>
+    </div>
+
+    <div class="below">
+      <div id="verdict" class="verdict"></div>
+      <div class="actions">
+        <button id="peek" class="btn ghost small">👀 Peek a decade</button>
+        <button id="next" class="btn primary hidden">Next ▶</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- RESULTS -->
+  <main id="results" class="screen">
+    <div class="result-card">
+      <div id="rTopic" class="r-topic"></div>
+      <div id="rTitle" class="r-title"></div>
+      <div class="r-score"><span id="rScore">0</span><small>points</small></div>
+      <div id="rRight" class="r-right"></div>
+      <div id="rGrid" class="r-grid"></div>
+      <div id="rBest" class="r-best"></div>
+    </div>
+    <div class="cta-row">
+      <button id="share" class="btn primary">Share 📤</button>
+      <button id="again" class="btn ghost">Play again ↻</button>
+      <button id="menu" class="btn ghost">Menu</button>
+    </div>
+    <h2 class="label center">Your timeline</h2>
+    <ol id="recap" class="recap"></ol>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

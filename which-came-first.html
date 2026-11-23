@@ -1,0 +1,1538 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Which Came First?</title>
+  <meta name="description" content="Two posters. One question. Which came first? A Bollywood, Hollywood, birthdays, science and tech timeline game." />
+  <meta name="theme-color" content="#120a24" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #120a24;
+  --bg2: #1e1040;
+  --panel: rgba(255, 255, 255, 0.06);
+  --panel-b: rgba(255, 255, 255, 0.12);
+  --ink: #fbf7ff;
+  --muted: #b9a9d8;
+  --pink: #ff3d8b;
+  --gold: #ffc53d;
+  --cyan: #3de0ff;
+  --good: #2fe08a;
+  --bad: #ff4d5e;
+  --radius: 18px;
+  font-family: "Outfit", system-ui, sans-serif;
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #3b1680 0%, transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, #6a1050 0%, transparent 55%),
+    var(--bg);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+
+#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; width: 100vw; height: 100vh; }
+
+.screen { display: none; max-width: 860px; margin: 0 auto; padding: 18px 16px 40px; }
+.screen.active { display: block; animation: fadeUp 0.35s ease both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* ---------- HOME ---------- */
+.hero { text-align: center; padding: 18px 0 8px; }
+.logo {
+  font-family: "Bungee", "Outfit", sans-serif;
+  font-size: clamp(38px, 9vw, 72px);
+  line-height: 0.95;
+  letter-spacing: 1px;
+  text-shadow: 0 4px 0 #000a, 0 0 30px #ff3d8b66;
+}
+.logo span {
+  background: linear-gradient(90deg, var(--gold), var(--pink), var(--cyan));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.sub { color: var(--muted); margin: 12px auto 0; max-width: 460px; }
+.label { font-size: 13px; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); margin: 26px 0 10px; font-weight: 600; }
+.label.center { text-align: center; }
+
+.topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.topic {
+  text-align: left; padding: 14px; border-radius: var(--radius);
+  background: var(--panel); border: 2px solid var(--panel-b);
+  transition: transform 0.15s, border-color 0.15s, background 0.15s;
+}
+.topic:hover { transform: translateY(-2px); }
+.topic .em { font-size: 28px; }
+.topic .nm { font-weight: 800; font-size: 17px; margin-top: 4px; }
+.topic .tg { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.topic.sel { border-color: var(--gold); background: linear-gradient(135deg, #ffc53d22, #ff3d8b22); }
+
+.modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+@media (max-width: 560px) { .modes { grid-template-columns: repeat(2, 1fr); } }
+.mode {
+  padding: 12px 10px; border-radius: 14px; background: var(--panel); border: 2px solid var(--panel-b);
+  text-align: center; transition: border-color 0.15s, background 0.15s;
+}
+.mode b { display: block; font-size: 16px; }
+.mode small { color: var(--muted); font-size: 12px; }
+.mode.sel { border-color: var(--cyan); background: #3de0ff1a; }
+
+.cta-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
+.btn { padding: 12px 22px; border-radius: 999px; font-weight: 800; transition: transform 0.1s, filter 0.15s; }
+.btn:active { transform: scale(0.96); }
+.btn.big { padding: 16px 30px; font-size: 18px; }
+.btn.small { padding: 8px 14px; font-size: 14px; }
+.btn.primary { background: linear-gradient(90deg, var(--pink), #ff7a3d); box-shadow: 0 6px 24px #ff3d8b55; }
+.btn.primary:hover { filter: brightness(1.1); }
+.btn.ghost { background: var(--panel); border: 2px solid var(--panel-b); }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.hidden { display: none !important; }
+.best { text-align: center; color: var(--gold); min-height: 1.2em; margin-top: 16px; font-weight: 600; }
+.foot { text-align: center; color: var(--muted); font-size: 12px; opacity: 0.7; margin-top: 28px; }
+
+/* ---------- GAME ---------- */
+.topbar { display: flex; align-items: center; gap: 12px; }
+.icon-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--panel); font-size: 16px; flex: none; }
+.dots { flex: 1; display: flex; gap: 6px; justify-content: center; }
+.dot { width: 26px; height: 8px; border-radius: 6px; background: var(--panel-b); transition: background 0.3s, transform 0.3s; }
+.dot.cur { background: var(--gold); transform: scaleY(1.4); }
+.dot.ok { background: var(--good); }
+.dot.no { background: var(--bad); }
+.scorebox { font-family: "Bungee", sans-serif; font-size: 20px; display: flex; gap: 6px; align-items: center; min-width: 70px; justify-content: flex-end; }
+.streak { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 14px; color: var(--gold); }
+.streak.pop { animation: pop 0.4s ease; }
+@keyframes pop { 50% { transform: scale(1.5); } }
+
+.qhead { text-align: center; margin: 16px 0 10px; }
+.tier { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: #ffffff14; }
+.question { font-size: clamp(20px, 5vw, 30px); margin: 8px 0 0; font-weight: 800; }
+
+.timer { height: 6px; background: var(--panel); border-radius: 6px; overflow: hidden; margin: 0 auto 16px; max-width: 520px; }
+#timerbar { height: 100%; width: 100%; background: linear-gradient(90deg, var(--good), var(--gold), var(--bad)); background-size: 300% 100%; transform-origin: left; }
+
+.arena { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: stretch; max-width: 620px; margin: 0 auto; }
+.arena .vs { align-self: center; }
+.vs {
+  font-family: "Bungee", sans-serif; font-size: clamp(16px, 4vw, 24px);
+  width: clamp(40px, 10vw, 58px); height: clamp(40px, 10vw, 58px); border-radius: 50%;
+  display: grid; place-items: center; background: linear-gradient(135deg, var(--gold), var(--pink));
+  box-shadow: 0 0 0 4px var(--bg), 0 0 24px #ff3d8b88; margin: 0 -22px; z-index: 2; color: #1a0b2e;
+}
+.card {
+  position: relative; border-radius: var(--radius); overflow: hidden; padding: 0; text-align: left;
+  background: var(--bg2); border: 3px solid var(--panel-b);
+  box-shadow: 0 14px 40px #0008; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  display: flex; flex-direction: column;
+  animation: dealIn 0.45s cubic-bezier(.2,1.4,.4,1) both;
+}
+#cardB { animation-delay: 0.08s; }
+@keyframes dealIn { from { opacity: 0; transform: translateY(30px) rotate(var(--rot, -4deg)) scale(0.9); } }
+#cardA { --rot: -5deg; } #cardB { --rot: 5deg; }
+.card:not(:disabled):hover { transform: translateY(-4px) rotate(var(--tilt, -1deg)); border-color: var(--gold); }
+#cardB { --tilt: 1deg; }
+.card:disabled { cursor: default; }
+.poster { position: relative; aspect-ratio: 2 / 3; width: 100%; overflow: hidden; }
+.person .poster, .thing .poster { aspect-ratio: 4 / 5; }
+.poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.4s; }
+.poster img.on { opacity: 1; }
+.fallback {
+  position: absolute; inset: 0; display: grid; place-items: center; padding: 14px; text-align: center;
+  font-family: "Bungee", sans-serif; font-size: clamp(16px, 4.2vw, 26px); line-height: 1.1; text-shadow: 0 3px 0 #0006;
+}
+.fallback .big-em { display: block; font-size: 2.2em; margin-bottom: 8px; filter: drop-shadow(0 4px 0 #0005); }
+.shimmer::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 30%, #ffffff22 50%, transparent 70%);
+  background-size: 200% 100%; animation: shim 1.2s linear infinite;
+}
+@keyframes shim { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+.meta { flex: 1; padding: 10px 12px 12px; background: linear-gradient(0deg, #0b0518, #0b0518cc); }
+.meta .t { font-weight: 800; font-size: clamp(14px, 3.6vw, 18px); line-height: 1.15; }
+.meta .s { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.peekbadge { position: absolute; top: 10px; left: 10px; background: #000b; padding: 4px 10px; border-radius: 999px; font-weight: 800; font-size: 13px; color: var(--cyan); z-index: 3; }
+
+.reveal {
+  position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 2px;
+  background: #0b0518b3; backdrop-filter: blur(2px); opacity: 0; transition: opacity 0.25s; z-index: 4;
+}
+.card.revealed .reveal { opacity: 1; }
+.reveal .yr { font-family: "Bungee", sans-serif; font-size: clamp(34px, 10vw, 64px); text-shadow: 0 4px 0 #000; }
+.reveal .lbl { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); }
+.reveal .dt { font-size: 14px; color: var(--muted); }
+.reveal .tag { margin-top: 8px; font-weight: 800; font-size: 13px; padding: 4px 12px; border-radius: 999px; }
+.card.older .reveal .tag { background: var(--gold); color: #1a0b2e; }
+.card.newer .reveal .tag { background: #ffffff22; }
+.card.right { border-color: var(--good); box-shadow: 0 0 0 4px #2fe08a44, 0 0 40px #2fe08a66; }
+.card.wrong { border-color: var(--bad); box-shadow: 0 0 0 4px #ff4d5e44; animation: shake 0.45s; }
+.card.dim { filter: saturate(0.6); }
+@keyframes shake { 20%, 60% { transform: translateX(-8px) rotate(-1deg); } 40%, 80% { transform: translateX(8px) rotate(1deg); } }
+
+.below { text-align: center; margin-top: 16px; min-height: 120px; }
+.verdict { min-height: 64px; }
+.verdict .head { font-family: "Bungee", sans-serif; font-size: clamp(22px, 6vw, 32px); }
+.verdict .head.ok { color: var(--good); }
+.verdict .head.no { color: var(--bad); }
+.verdict .pts { color: var(--gold); font-weight: 800; }
+.verdict .gap { color: var(--muted); margin-top: 4px; }
+.verdict .quip { font-style: italic; margin-top: 2px; }
+.verdict.show { animation: fadeUp 0.3s ease both; }
+.actions { display: flex; gap: 10px; justify-content: center; margin-top: 10px; }
+
+/* ---------- RESULTS ---------- */
+.result-card {
+  text-align: center; padding: 26px 18px; border-radius: 24px; margin-top: 10px;
+  background: linear-gradient(160deg, #2a1258, #4a0f3c); border: 2px solid var(--panel-b);
+  box-shadow: 0 20px 60px #0008;
+}
+.r-topic { color: var(--muted); font-weight: 600; }
+.r-title { font-family: "Bungee", sans-serif; font-size: clamp(26px, 7vw, 40px); margin: 6px 0 10px; }
+.r-score { font-family: "Bungee", sans-serif; font-size: clamp(54px, 16vw, 88px); line-height: 1; color: var(--gold); text-shadow: 0 5px 0 #0007; }
+.r-score small { display: block; font-family: "Outfit", sans-serif; font-size: 14px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+.r-right { font-weight: 800; font-size: 18px; margin-top: 10px; }
+.r-grid { font-size: 28px; letter-spacing: 4px; margin-top: 8px; }
+.r-best { color: var(--cyan); font-weight: 800; margin-top: 8px; min-height: 1.2em; }
+.recap { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.recap li { display: flex; gap: 10px; align-items: center; padding: 10px 12px; background: var(--panel); border-radius: 14px; border-left: 5px solid var(--good); }
+.recap li.no { border-left-color: var(--bad); }
+.recap .n { font-family: "Bungee", sans-serif; color: var(--muted); width: 22px; flex: none; }
+.recap .pair { flex: 1; font-size: 14.5px; line-height: 1.35; }
+.recap .pair b { color: var(--gold); }
+.recap .res { font-size: 20px; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(80px);
+  background: #000d; padding: 10px 18px; border-radius: 999px; font-weight: 600; transition: transform 0.3s; z-index: 60;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 480px) {
+  .screen { padding: 12px 12px 32px; }
+  .dot { width: 18px; }
+  .meta { padding: 8px 9px 10px; }
+  .vs { margin: 0 -18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+</style>
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <!-- HOME -->
+  <main id="home" class="screen active">
+    <header class="hero">
+      <div class="logo">Which Came<br /><span>First?</span></div>
+      <p class="sub">Two picks. One timeline. Seven rounds that get nastier every step.</p>
+    </header>
+
+    <section>
+      <h2 class="label">1 · Pick a topic</h2>
+      <div id="topics" class="topics"></div>
+    </section>
+
+    <section>
+      <h2 class="label">2 · Pick your poison</h2>
+      <div id="modes" class="modes"></div>
+    </section>
+
+    <div class="cta-row">
+      <button id="play" class="btn primary big">Play ▶</button>
+      <button id="daily" class="btn ghost big">📅 Daily Challenge</button>
+    </div>
+    <p id="best" class="best"></p>
+    <p class="foot">Posters &amp; photos load live from Wikipedia · ← → keys work too</p>
+  </main>
+
+  <!-- GAME -->
+  <main id="game" class="screen">
+    <div class="topbar">
+      <button id="quit" class="icon-btn" aria-label="Back to menu">✕</button>
+      <div id="dots" class="dots"></div>
+      <div class="scorebox"><span id="streak" class="streak"></span><span id="score">0</span></div>
+    </div>
+
+    <div class="qhead">
+      <div id="tier" class="tier"></div>
+      <h1 id="question" class="question"></h1>
+    </div>
+    <div class="timer"><div id="timerbar"></div></div>
+
+    <div class="arena">
+      <button class="card" id="cardA" data-side="0"></button>
+      <div class="vs">VS</div>
+      <button class="card" id="cardB" data-side="1"></button>
+    </div>
+
+    <div class="below">
+      <div id="verdict" class="verdict"></div>
+      <div class="actions">
+        <button id="peek" class="btn ghost small">👀 Peek a decade</button>
+        <button id="next" class="btn primary hidden">Next ▶</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- RESULTS -->
+  <main id="results" class="screen">
+    <div class="result-card">
+      <div id="rTopic" class="r-topic"></div>
+      <div id="rTitle" class="r-title"></div>
+      <div class="r-score"><span id="rScore">0</span><small>points</small></div>
+      <div id="rRight" class="r-right"></div>
+      <div id="rGrid" class="r-grid"></div>
+      <div id="rBest" class="r-best"></div>
+    </div>
+    <div class="cta-row">
+      <button id="share" class="btn primary">Share 📤</button>
+      <button id="again" class="btn ghost">Play again ↻</button>
+      <button id="menu" class="btn ghost">Menu</button>
+    </div>
+    <h2 class="label center">Your timeline</h2>
+    <ol id="recap" class="recap"></ol>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+/*
+ * Which Came First? — topic data.
+ *
+ * Each topic is a list of items: [title, when, wikiTitle?, subtitle?]
+ *   when      : a year (1975) or an ISO date string ("1965-11-02") when ties within a year matter
+ *   wikiTitle : exact English Wikipedia article to pull the image from (optional;
+ *               films are auto-resolved as "Title (YEAR film)" → "Title (film)" → "Title")
+ *   subtitle  : small text shown under the title (who discovered it, etc.)
+ *
+ * To add a whole new topic, push another object onto WCF_TOPICS — nothing else needs changing.
+ */
+window.WCF_TOPICS = [
+  {
+    id: "bollywood",
+    name: "Bollywood",
+    emoji: "🎬",
+    tagline: "Mughal-e-Azam se Pathaan tak",
+    question: "Which movie released first?",
+    verb: "Released",
+    kind: "film",
+    scale: 1,
+    items: [
+      ["Kismet", 1943, "Kismet (1943 film)"],
+      ["Andaz", 1949, "Andaz (1949 film)"],
+      ["Awaara", 1951],
+      ["Baazi", 1951, "Baazi (1951 film)"],
+      ["Do Bigha Zamin", 1953],
+      ["Shree 420", 1955],
+      ["Devdas", 1955, "Devdas (1955 film)"],
+      ["C.I.D.", 1956, "C.I.D. (1956 film)"],
+      ["Pyaasa", 1957],
+      ["Mother India", 1957],
+      ["Naya Daur", 1957, "Naya Daur (1957 film)"],
+      ["Madhumati", 1958],
+      ["Chalti Ka Naam Gaadi", 1958],
+      ["Kaagaz Ke Phool", 1959],
+      ["Mughal-e-Azam", 1960],
+      ["Chaudhvin Ka Chand", 1960],
+      ["Jis Desh Mein Ganga Behti Hai", 1960],
+      ["Gunga Jumna", 1961],
+      ["Junglee", 1961, "Junglee (1961 film)"],
+      ["Sahib Bibi Aur Ghulam", 1962],
+      ["Bees Saal Baad", 1962],
+      ["Bandini", 1963],
+      ["Sangam", 1964],
+      ["Kashmir Ki Kali", 1964],
+      ["Woh Kaun Thi?", 1964],
+      ["Waqt", 1965],
+      ["Guide", 1965],
+      ["Teesri Manzil", 1966],
+      ["Upkar", 1967],
+      ["An Evening in Paris", 1967],
+      ["Padosan", 1968],
+      ["Aradhana", 1969, "Aradhana (1969 film)"],
+      ["Johny Mera Naam", 1970],
+      ["Mera Naam Joker", 1970],
+      ["Anand", 1971, "Anand (1971 film)"],
+      ["Hare Rama Hare Krishna", 1971, "Hare Rama Hare Krishna (film)"],
+      ["Pakeezah", 1972],
+      ["Seeta Aur Geeta", 1972],
+      ["Zanjeer", 1973, "Zanjeer (1973 film)"],
+      ["Bobby", 1973, "Bobby (1973 film)"],
+      ["Abhimaan", 1973, "Abhimaan (1973 film)"],
+      ["Roti Kapda Aur Makaan", 1974],
+      ["Sholay", 1975],
+      ["Deewaar", 1975],
+      ["Chupke Chupke", 1975],
+      ["Jai Santoshi Maa", 1975],
+      ["Kabhi Kabhie", 1976],
+      ["Chhoti Si Baat", 1976],
+      ["Amar Akbar Anthony", 1977],
+      ["Don", 1978, "Don (1978 film)"],
+      ["Muqaddar Ka Sikandar", 1978],
+      ["Trishul", 1978, "Trishul (film)"],
+      ["Gol Maal", 1979, "Gol Maal (1979 film)"],
+      ["Kaala Patthar", 1979],
+      ["Mr. Natwarlal", 1979],
+      ["Qurbani", 1980, "Qurbani (1980 film)"],
+      ["Karz", 1980, "Karz (1980 film)"],
+      ["Silsila", 1981, "Silsila (film)"],
+      ["Ek Duuje Ke Liye", 1981],
+      ["Umrao Jaan", 1981, "Umrao Jaan (1981 film)"],
+      ["Namak Halaal", 1982],
+      ["Disco Dancer", 1982],
+      ["Coolie", 1983, "Coolie (1983 Hindi film)"],
+      ["Hero", 1983, "Hero (1983 film)"],
+      ["Jaane Bhi Do Yaaro", 1983],
+      ["Masoom", 1983, "Masoom (1983 film)"],
+      ["Sharaabi", 1984],
+      ["Ram Teri Ganga Maili", 1985],
+      ["Mard", 1985, "Mard (film)"],
+      ["Karma", 1986, "Karma (1986 film)"],
+      ["Mr. India", 1987, "Mr. India (1987 film)"],
+      ["Qayamat Se Qayamat Tak", 1988],
+      ["Tezaab", 1988],
+      ["Shahenshah", 1988, "Shahenshah (1988 film)"],
+      ["Maine Pyar Kiya", 1989],
+      ["Chandni", 1989, "Chandni (1989 film)"],
+      ["Ram Lakhan", 1989],
+      ["Parinda", 1989],
+      ["Dil", 1990, "Dil (1990 film)"],
+      ["Aashiqui", 1990],
+      ["Agneepath", 1990, "Agneepath (1990 film)"],
+      ["Saajan", 1991],
+      ["Lamhe", 1991],
+      ["Deewana", 1992, "Deewana (1992 film)"],
+      ["Jo Jeeta Wohi Sikandar", 1992],
+      ["Khiladi", 1992, "Khiladi (1992 film)"],
+      ["Baazigar", 1993],
+      ["Darr", 1993],
+      ["Khalnayak", 1993],
+      ["Hum Aapke Hain Koun..!", 1994],
+      ["Andaz Apna Apna", 1994],
+      ["1942: A Love Story", 1994],
+      ["Mohra", 1994],
+      ["Dilwale Dulhania Le Jayenge", 1995],
+      ["Rangeela", 1995, "Rangeela (1995 film)"],
+      ["Karan Arjun", 1995],
+      ["Raja Hindustani", 1996],
+      ["Dil To Pagal Hai", 1997],
+      ["Border", 1997, "Border (1997 film)"],
+      ["Pardes", 1997, "Pardes (film)"],
+      ["Kuch Kuch Hota Hai", 1998],
+      ["Satya", 1998, "Satya (1998 film)"],
+      ["Dil Se..", 1998],
+      ["Hum Dil De Chuke Sanam", 1999],
+      ["Sarfarosh", 1999],
+      ["Taal", 1999, "Taal (film)"],
+      ["Kaho Naa... Pyaar Hai", 2000],
+      ["Mohabbatein", 2000],
+      ["Hera Pheri", 2000, "Hera Pheri (2000 film)"],
+      ["Lagaan", 2001],
+      ["Dil Chahta Hai", 2001],
+      ["Kabhi Khushi Kabhie Gham...", 2001],
+      ["Gadar: Ek Prem Katha", 2001],
+      ["Devdas", 2002, "Devdas (2002 Hindi film)"],
+      ["Company", 2002, "Company (film)"],
+      ["Koi... Mil Gaya", 2003],
+      ["Munna Bhai M.B.B.S.", 2003],
+      ["Kal Ho Naa Ho", 2003],
+      ["Main Hoon Na", 2004],
+      ["Veer-Zaara", 2004],
+      ["Swades", 2004],
+      ["Hum Tum", 2004, "Hum Tum (film)"],
+      ["Black", 2005, "Black (2005 film)"],
+      ["Bunty Aur Babli", 2005],
+      ["Parineeta", 2005, "Parineeta (2005 film)"],
+      ["Rang De Basanti", 2006],
+      ["Lage Raho Munna Bhai", 2006],
+      ["Krrish", 2006],
+      ["Omkara", 2006, "Omkara (2006 film)"],
+      ["Don", 2006, "Don (2006 Hindi film)"],
+      ["Chak De! India", 2007],
+      ["Taare Zameen Par", 2007],
+      ["Jab We Met", 2007],
+      ["Om Shanti Om", 2007],
+      ["Bhool Bhulaiyaa", 2007],
+      ["Welcome", 2007, "Welcome (2007 film)"],
+      ["Rock On!!", 2008],
+      ["Jodhaa Akbar", 2008],
+      ["Ghajini", 2008, "Ghajini (2008 film)"],
+      ["Rab Ne Bana Di Jodi", 2008],
+      ["A Wednesday!", 2008],
+      ["3 Idiots", 2009],
+      ["Wake Up Sid", 2009],
+      ["Dev.D", 2009],
+      ["Love Aaj Kal", 2009],
+      ["My Name Is Khan", 2010],
+      ["Dabangg", 2010],
+      ["Band Baaja Baaraat", 2010],
+      ["Zindagi Na Milegi Dobara", 2011],
+      ["Rockstar", 2011, "Rockstar (2011 film)"],
+      ["The Dirty Picture", 2011],
+      ["Delhi Belly", 2011, "Delhi Belly (film)"],
+      ["Bodyguard", 2011, "Bodyguard (2011 Hindi film)"],
+      ["Ek Tha Tiger", 2012],
+      ["Barfi!", 2012],
+      ["Kahaani", 2012],
+      ["Gangs of Wasseypur", 2012],
+      ["Vicky Donor", 2012],
+      ["Yeh Jawaani Hai Deewani", 2013],
+      ["Chennai Express", 2013],
+      ["Bhaag Milkha Bhaag", 2013],
+      ["The Lunchbox", 2013],
+      ["Queen", 2014, "Queen (2014 film)"],
+      ["PK", 2014, "PK (film)"],
+      ["Haider", 2014, "Haider (film)"],
+      ["Bajrangi Bhaijaan", 2015],
+      ["Piku", 2015],
+      ["Bajirao Mastani", 2015],
+      ["Masaan", 2015],
+      ["Dangal", 2016, "Dangal (film)"],
+      ["Sultan", 2016, "Sultan (2016 film)"],
+      ["Pink", 2016, "Pink (2016 film)"],
+      ["Neerja", 2016],
+      ["Udta Punjab", 2016],
+      ["Newton", 2017, "Newton (film)"],
+      ["Hindi Medium", 2017],
+      ["Bareilly Ki Barfi", 2017],
+      ["Toilet: Ek Prem Katha", 2017],
+      ["Padmaavat", 2018],
+      ["Andhadhun", 2018],
+      ["Stree", 2018, "Stree (2018 film)"],
+      ["Raazi", 2018],
+      ["Badhaai Ho", 2018],
+      ["Gully Boy", 2019],
+      ["Uri: The Surgical Strike", 2019],
+      ["Kabir Singh", 2019],
+      ["War", 2019, "War (2019 film)"],
+      ["Article 15", 2019, "Article 15 (film)"],
+      ["Tanhaji", 2020],
+      ["Thappad", 2020, "Thappad (film)"],
+      ["Shershaah", 2021],
+      ["Sooryavanshi", 2021],
+      ["83", 2021, "83 (film)"],
+      ["Gangubai Kathiawadi", 2022],
+      ["The Kashmir Files", 2022],
+      ["Brahmāstra: Part One – Shiva", 2022],
+      ["Bhool Bhulaiyaa 2", 2022],
+      ["Pathaan", 2023, "Pathaan (film)"],
+      ["Jawan", 2023, "Jawan (film)"],
+      ["Animal", 2023, "Animal (2023 film)"],
+      ["Rocky Aur Rani Kii Prem Kahaani", 2023],
+      ["12th Fail", 2023],
+      ["Gadar 2", 2023],
+      ["Dunki", 2023, "Dunki (film)"],
+      ["Fighter", 2024, "Fighter (2024 film)"],
+      ["Laapataa Ladies", 2024],
+      ["Stree 2", 2024],
+      ["Singham Again", 2024],
+      ["Bhool Bhulaiyaa 3", 2024],
+      ["Chhaava", 2025],
+      ["Saiyaara", 2025],
+      ["Sky Force", 2025, "Sky Force (film)"],
+    ],
+  },
+  {
+    id: "hollywood",
+    name: "Hollywood",
+    emoji: "🍿",
+    tagline: "From King Kong to Dune",
+    question: "Which movie released first?",
+    verb: "Released",
+    kind: "film",
+    scale: 1,
+    items: [
+      ["Metropolis", 1927, "Metropolis (1927 film)"],
+      ["City Lights", 1931],
+      ["King Kong", 1933, "King Kong (1933 film)"],
+      ["Modern Times", 1936, "Modern Times (film)"],
+      ["Snow White and the Seven Dwarfs", 1937, "Snow White and the Seven Dwarfs (1937 film)"],
+      ["The Wizard of Oz", 1939, "The Wizard of Oz (1939 film)"],
+      ["Gone with the Wind", 1939, "Gone with the Wind (film)"],
+      ["Citizen Kane", 1941],
+      ["Casablanca", 1942, "Casablanca (film)"],
+      ["It's a Wonderful Life", 1946],
+      ["Sunset Boulevard", 1950, "Sunset Boulevard (film)"],
+      ["Singin' in the Rain", 1952],
+      ["Roman Holiday", 1953],
+      ["Rear Window", 1954],
+      ["Rebel Without a Cause", 1955],
+      ["12 Angry Men", 1957, "12 Angry Men (1957 film)"],
+      ["Vertigo", 1958, "Vertigo (film)"],
+      ["Some Like It Hot", 1959],
+      ["Ben-Hur", 1959, "Ben-Hur (1959 film)"],
+      ["Psycho", 1960, "Psycho (1960 film)"],
+      ["Breakfast at Tiffany's", 1961, "Breakfast at Tiffany's (film)"],
+      ["Lawrence of Arabia", 1962, "Lawrence of Arabia (film)"],
+      ["Dr. No", 1962, "Dr. No (film)"],
+      ["The Great Escape", 1963, "The Great Escape (film)"],
+      ["Mary Poppins", 1964, "Mary Poppins (film)"],
+      ["Goldfinger", 1964, "Goldfinger (film)"],
+      ["The Sound of Music", 1965, "The Sound of Music (film)"],
+      ["The Good, the Bad and the Ugly", 1966],
+      ["The Graduate", 1967],
+      ["2001: A Space Odyssey", 1968],
+      ["Planet of the Apes", 1968, "Planet of the Apes (1968 film)"],
+      ["Butch Cassidy and the Sundance Kid", 1969],
+      ["A Clockwork Orange", 1971, "A Clockwork Orange (film)"],
+      ["The Godfather", 1972],
+      ["The Exorcist", 1973],
+      ["Enter the Dragon", 1973],
+      ["Chinatown", 1974, "Chinatown (1974 film)"],
+      ["The Godfather Part II", 1974],
+      ["Jaws", 1975, "Jaws (film)"],
+      ["One Flew Over the Cuckoo's Nest", 1975, "One Flew Over the Cuckoo's Nest (film)"],
+      ["Rocky", 1976],
+      ["Taxi Driver", 1976],
+      ["Star Wars", 1977, "Star Wars (film)"],
+      ["Close Encounters of the Third Kind", 1977],
+      ["Grease", 1978, "Grease (film)"],
+      ["Superman", 1978, "Superman (1978 film)"],
+      ["Alien", 1979, "Alien (film)"],
+      ["Apocalypse Now", 1979],
+      ["The Shining", 1980, "The Shining (film)"],
+      ["The Empire Strikes Back", 1980],
+      ["Raiders of the Lost Ark", 1981],
+      ["E.T. the Extra-Terrestrial", 1982],
+      ["Blade Runner", 1982],
+      ["Return of the Jedi", 1983],
+      ["Scarface", 1983, "Scarface (1983 film)"],
+      ["The Terminator", 1984],
+      ["Ghostbusters", 1984],
+      ["Back to the Future", 1985],
+      ["The Breakfast Club", 1985],
+      ["Top Gun", 1986],
+      ["Aliens", 1986, "Aliens (film)"],
+      ["Predator", 1987, "Predator (film)"],
+      ["Dirty Dancing", 1987],
+      ["Die Hard", 1988],
+      ["Rain Man", 1988],
+      ["Who Framed Roger Rabbit", 1988],
+      ["Batman", 1989, "Batman (1989 film)"],
+      ["Indiana Jones and the Last Crusade", 1989],
+      ["Home Alone", 1990],
+      ["Pretty Woman", 1990],
+      ["Ghost", 1990, "Ghost (1990 film)"],
+      ["The Silence of the Lambs", 1991, "The Silence of the Lambs (film)"],
+      ["Terminator 2: Judgment Day", 1991],
+      ["Beauty and the Beast", 1991, "Beauty and the Beast (1991 film)"],
+      ["Aladdin", 1992, "Aladdin (1992 Disney film)"],
+      ["Jurassic Park", 1993, "Jurassic Park (film)"],
+      ["Schindler's List", 1993],
+      ["Mrs. Doubtfire", 1993],
+      ["Groundhog Day", 1993, "Groundhog Day (film)"],
+      ["Forrest Gump", 1994],
+      ["Pulp Fiction", 1994],
+      ["The Shawshank Redemption", 1994],
+      ["The Lion King", 1994, "The Lion King (1994 film)"],
+      ["Speed", 1994, "Speed (1994 film)"],
+      ["Toy Story", 1995],
+      ["Braveheart", 1995],
+      ["Se7en", 1995, "Seven (1995 film)"],
+      ["Jumanji", 1995, "Jumanji (film)"],
+      ["Independence Day", 1996, "Independence Day (1996 film)"],
+      ["Mission: Impossible", 1996, "Mission: Impossible (film)"],
+      ["Titanic", 1997, "Titanic (1997 film)"],
+      ["Men in Black", 1997, "Men in Black (1997 film)"],
+      ["Good Will Hunting", 1997],
+      ["Saving Private Ryan", 1998],
+      ["The Truman Show", 1998],
+      ["Armageddon", 1998, "Armageddon (1998 film)"],
+      ["The Matrix", 1999],
+      ["Fight Club", 1999],
+      ["The Sixth Sense", 1999],
+      ["Gladiator", 2000, "Gladiator (2000 film)"],
+      ["Cast Away", 2000],
+      ["Memento", 2000, "Memento (film)"],
+      ["Harry Potter and the Philosopher's Stone", 2001, "Harry Potter and the Philosopher's Stone (film)"],
+      ["The Lord of the Rings: The Fellowship of the Ring", 2001],
+      ["Shrek", 2001],
+      ["Spider-Man", 2002, "Spider-Man (2002 film)"],
+      ["Finding Nemo", 2003],
+      ["Pirates of the Caribbean: The Curse of the Black Pearl", 2003],
+      ["The Lord of the Rings: The Return of the King", 2003],
+      ["The Incredibles", 2004],
+      ["Mean Girls", 2004],
+      ["Batman Begins", 2005],
+      ["Casino Royale", 2006, "Casino Royale (2006 film)"],
+      ["The Departed", 2006],
+      ["The Devil Wears Prada", 2006, "The Devil Wears Prada (film)"],
+      ["Ratatouille", 2007, "Ratatouille (film)"],
+      ["No Country for Old Men", 2007],
+      ["Transformers", 2007, "Transformers (film)"],
+      ["The Dark Knight", 2008],
+      ["Iron Man", 2008, "Iron Man (2008 film)"],
+      ["WALL-E", 2008],
+      ["Slumdog Millionaire", 2008],
+      ["Avatar", 2009, "Avatar (2009 film)"],
+      ["Up", 2009, "Up (2009 film)"],
+      ["The Hangover", 2009],
+      ["Inglourious Basterds", 2009],
+      ["Inception", 2010],
+      ["The Social Network", 2010],
+      ["Toy Story 3", 2010],
+      ["Black Swan", 2010, "Black Swan (film)"],
+      ["Harry Potter and the Deathly Hallows – Part 2", 2011],
+      ["The Avengers", 2012, "The Avengers (2012 film)"],
+      ["Django Unchained", 2012],
+      ["The Hunger Games", 2012, "The Hunger Games (film)"],
+      ["Skyfall", 2012],
+      ["Gravity", 2013, "Gravity (2013 film)"],
+      ["Frozen", 2013, "Frozen (2013 film)"],
+      ["The Wolf of Wall Street", 2013, "The Wolf of Wall Street (2013 film)"],
+      ["Interstellar", 2014, "Interstellar (film)"],
+      ["Guardians of the Galaxy", 2014, "Guardians of the Galaxy (film)"],
+      ["Gone Girl", 2014, "Gone Girl (film)"],
+      ["Whiplash", 2014, "Whiplash (2014 film)"],
+      ["Mad Max: Fury Road", 2015],
+      ["The Martian", 2015, "The Martian (film)"],
+      ["Star Wars: The Force Awakens", 2015],
+      ["Inside Out", 2015, "Inside Out (2015 film)"],
+      ["Jurassic World", 2015],
+      ["La La Land", 2016],
+      ["Deadpool", 2016, "Deadpool (film)"],
+      ["Zootopia", 2016],
+      ["Get Out", 2017],
+      ["Wonder Woman", 2017, "Wonder Woman (2017 film)"],
+      ["Coco", 2017, "Coco (2017 film)"],
+      ["Dunkirk", 2017, "Dunkirk (2017 film)"],
+      ["Logan", 2017, "Logan (film)"],
+      ["Black Panther", 2018, "Black Panther (film)"],
+      ["A Quiet Place", 2018],
+      ["Avengers: Infinity War", 2018],
+      ["Bohemian Rhapsody", 2018, "Bohemian Rhapsody (film)"],
+      ["Avengers: Endgame", 2019],
+      ["Joker", 2019, "Joker (2019 film)"],
+      ["Once Upon a Time in Hollywood", 2019],
+      ["Knives Out", 2019],
+      ["Tenet", 2020, "Tenet (film)"],
+      ["Soul", 2020, "Soul (2020 film)"],
+      ["Dune", 2021, "Dune (2021 film)"],
+      ["Spider-Man: No Way Home", 2021],
+      ["Top Gun: Maverick", 2022],
+      ["Everything Everywhere All at Once", 2022],
+      ["The Batman", 2022, "The Batman (film)"],
+      ["Avatar: The Way of Water", 2022],
+      ["Oppenheimer", 2023, "Oppenheimer (film)"],
+      ["Barbie", 2023, "Barbie (film)"],
+      ["Dune: Part Two", 2024],
+      ["Inside Out 2", 2024],
+      ["Deadpool & Wolverine", 2024],
+      ["Wicked", 2024, "Wicked (2024 film)"],
+      ["Gladiator II", 2024],
+      ["Sinners", 2025, "Sinners (2025 film)"],
+      ["Superman", 2025, "Superman (2025 film)"],
+      ["F1", 2025, "F1 (film)"],
+    ],
+  },
+  {
+    id: "born",
+    name: "Who Was Born First?",
+    emoji: "🎂",
+    tagline: "Stars, legends & icons",
+    question: "Who was born first?",
+    verb: "Born",
+    kind: "person",
+    scale: 1.5,
+    items: [
+      // Indian cinema & music
+      ["Dilip Kumar", "1922-12-11"],
+      ["Dev Anand", "1923-09-26"],
+      ["Raj Kapoor", "1924-12-14"],
+      ["Lata Mangeshkar", "1929-09-28"],
+      ["Kishore Kumar", "1929-08-04"],
+      ["Madhubala", "1933-02-14"],
+      ["Dharmendra", "1935-12-08"],
+      ["Amitabh Bachchan", "1942-10-11"],
+      ["Rajesh Khanna", "1942-12-29"],
+      ["Hema Malini", "1948-10-16"],
+      ["Rekha", "1954-10-10"],
+      ["Anil Kapoor", "1956-12-24"],
+      ["Sunny Deol", "1956-10-19"],
+      ["Sridevi", "1963-08-13"],
+      ["Govinda", "1963-12-21", "Govinda (actor)"],
+      ["Aamir Khan", "1965-03-14"],
+      ["Shah Rukh Khan", "1965-11-02"],
+      ["Salman Khan", "1965-12-27"],
+      ["A. R. Rahman", "1967-01-06"],
+      ["Madhuri Dixit", "1967-05-15"],
+      ["Akshay Kumar", "1967-09-09"],
+      ["Ajay Devgn", "1969-04-02"],
+      ["Saif Ali Khan", "1970-08-16"],
+      ["Aishwarya Rai", "1973-11-01", "Aishwarya Rai Bachchan"],
+      ["Hrithik Roshan", "1974-01-10"],
+      ["Kajol", "1974-08-05"],
+      ["Nawazuddin Siddiqui", "1974-05-19"],
+      ["Rani Mukerji", "1978-03-21"],
+      ["Kareena Kapoor", "1980-09-21", "Kareena Kapoor Khan"],
+      ["Shahid Kapoor", "1981-02-25"],
+      ["Priyanka Chopra", "1982-07-18"],
+      ["Ranbir Kapoor", "1982-09-28"],
+      ["Katrina Kaif", "1983-07-16"],
+      ["Ayushmann Khurrana", "1984-09-14"],
+      ["Ranveer Singh", "1985-07-06"],
+      ["Deepika Padukone", "1986-01-05"],
+      ["Arijit Singh", "1987-04-25"],
+      ["Vicky Kaushal", "1988-05-16"],
+      ["Kartik Aaryan", "1990-11-22"],
+      ["Alia Bhatt", "1993-03-15"],
+      // Hollywood & pop
+      ["Charlie Chaplin", "1889-04-16"],
+      ["Marilyn Monroe", "1926-06-01"],
+      ["Audrey Hepburn", "1929-05-04"],
+      ["Clint Eastwood", "1930-05-31"],
+      ["Elvis Presley", "1935-01-08"],
+      ["Morgan Freeman", "1937-06-01"],
+      ["Jack Nicholson", "1937-04-22"],
+      ["Al Pacino", "1940-04-25"],
+      ["Robert De Niro", "1943-08-17"],
+      ["Sylvester Stallone", "1946-07-06"],
+      ["Arnold Schwarzenegger", "1947-07-30"],
+      ["Meryl Streep", "1949-06-22"],
+      ["Denzel Washington", "1954-12-28"],
+      ["Tom Hanks", "1956-07-09"],
+      ["Madonna", "1958-08-16"],
+      ["Michael Jackson", "1958-08-29"],
+      ["Tom Cruise", "1962-07-03"],
+      ["Johnny Depp", "1963-06-09"],
+      ["Brad Pitt", "1963-12-18"],
+      ["Keanu Reeves", "1964-09-02"],
+      ["Robert Downey Jr.", "1965-04-04"],
+      ["Julia Roberts", "1967-10-28"],
+      ["Will Smith", "1968-09-25"],
+      ["Dwayne Johnson", "1972-05-02"],
+      ["Leonardo DiCaprio", "1974-11-11"],
+      ["Christian Bale", "1974-01-30"],
+      ["Angelina Jolie", "1975-06-04"],
+      ["Ryan Gosling", "1980-11-12"],
+      ["Natalie Portman", "1981-06-09"],
+      ["Beyoncé", "1981-09-04"],
+      ["Scarlett Johansson", "1984-11-22"],
+      ["Taylor Swift", "1989-12-13"],
+      ["Margot Robbie", "1990-07-02"],
+      ["Jennifer Lawrence", "1990-08-15"],
+      ["Timothée Chalamet", "1995-12-27"],
+      ["Zendaya", "1996-09-01"],
+      // Sport
+      ["Muhammad Ali", "1942-01-17"],
+      ["Sunil Gavaskar", "1949-07-10"],
+      ["Kapil Dev", "1959-01-06"],
+      ["Michael Jordan", "1963-02-17"],
+      ["Sourav Ganguly", "1972-07-08"],
+      ["Rahul Dravid", "1973-01-11"],
+      ["Sachin Tendulkar", "1973-04-24"],
+      ["Roger Federer", "1981-08-08"],
+      ["Serena Williams", "1981-09-26"],
+      ["MS Dhoni", "1981-07-07"],
+      ["Cristiano Ronaldo", "1985-02-05"],
+      ["Rafael Nadal", "1986-06-03"],
+      ["Usain Bolt", "1986-08-21"],
+      ["Rohit Sharma", "1987-04-30"],
+      ["Lionel Messi", "1987-06-24"],
+      ["Virat Kohli", "1988-11-05"],
+      ["Neeraj Chopra", "1997-12-24"],
+      // History, science & business
+      ["Leonardo da Vinci", "1452-04-15"],
+      ["Galileo Galilei", "1564-02-15"],
+      ["William Shakespeare", "1564-04-26", null, "baptised"],
+      ["Isaac Newton", "1643-01-04"],
+      ["Wolfgang Amadeus Mozart", "1756-01-27"],
+      ["Napoleon Bonaparte", "1769-08-15", "Napoleon"],
+      ["Ludwig van Beethoven", "1770-12-17", null, "baptised"],
+      ["Abraham Lincoln", "1809-02-12"],
+      ["Thomas Edison", "1847-02-11"],
+      ["Vincent van Gogh", "1853-03-30"],
+      ["Nikola Tesla", "1856-07-10"],
+      ["Rabindranath Tagore", "1861-05-07"],
+      ["Swami Vivekananda", "1863-01-12"],
+      ["Marie Curie", "1867-11-07"],
+      ["Mahatma Gandhi", "1869-10-02"],
+      ["Albert Einstein", "1879-03-14"],
+      ["Pablo Picasso", "1881-10-25"],
+      ["Srinivasa Ramanujan", "1887-12-22"],
+      ["C. V. Raman", "1888-11-07"],
+      ["Jawaharlal Nehru", "1889-11-14"],
+      ["B. R. Ambedkar", "1891-04-14"],
+      ["Subhas Chandra Bose", "1897-01-23"],
+      ["Walt Disney", "1901-12-05"],
+      ["Bhagat Singh", "1907-09-28"],
+      ["Frida Kahlo", "1907-07-06"],
+      ["Nelson Mandela", "1918-07-18"],
+      ["Queen Elizabeth II", "1926-04-21", "Elizabeth II"],
+      ["Martin Luther King Jr.", "1929-01-15"],
+      ["A. P. J. Abdul Kalam", "1931-10-15"],
+      ["Ratan Tata", "1937-12-28"],
+      ["Stephen Hawking", "1942-01-08"],
+      ["Steve Jobs", "1955-02-24"],
+      ["Bill Gates", "1955-10-28"],
+      ["Elon Musk", "1971-06-28"],
+      ["Mark Zuckerberg", "1984-05-14"],
+    ],
+  },
+  {
+    id: "science",
+    name: "Science & Discoveries",
+    emoji: "🔭",
+    tagline: "Relativity vs the Higgs boson",
+    question: "Which came first?",
+    verb: "Discovered / proposed",
+    kind: "thing",
+    scale: 3,
+    items: [
+      ["Heliocentric model of the Solar System", 1543, "Copernican heliocentrism", "Nicolaus Copernicus"],
+      ["Kepler's laws of planetary motion", 1609, null, "Johannes Kepler"],
+      ["Jupiter's four big moons spotted", 1610, "Galilean moons", "Galileo Galilei"],
+      ["Circulation of blood", 1628, "William Harvey", "William Harvey"],
+      ["Boyle's law", 1662, null, "Robert Boyle"],
+      ["Cells seen under a microscope", 1665, "Micrographia", "Robert Hooke"],
+      ["Speed of light first measured", 1676, "Rømer's determination of the speed of light", "Ole Rømer"],
+      ["Laws of motion & universal gravitation", 1687, "Philosophiæ Naturalis Principia Mathematica", "Isaac Newton"],
+      ["Halley's Comet return predicted", 1705, "Halley's Comet", "Edmond Halley"],
+      ["Oxygen discovered", 1774, "Oxygen", "Joseph Priestley"],
+      ["Photosynthesis discovered", 1779, "Jan Ingenhousz", "Jan Ingenhousz"],
+      ["Planet Uranus discovered", 1781, "Uranus", "William Herschel"],
+      ["Smallpox vaccine", 1796, null, "Edward Jenner"],
+      ["Atomic theory", 1803, "John Dalton", "John Dalton"],
+      ["Electromagnetic induction", 1831, "Faraday's law of induction", "Michael Faraday"],
+      ["Doppler effect", 1842, null, "Christian Doppler"],
+      ["Planet Neptune discovered", 1846, "Neptune", "Le Verrier & Galle"],
+      ["Theory of evolution by natural selection", 1859, "On the Origin of Species", "Charles Darwin"],
+      ["Maxwell's equations of electromagnetism", 1865, "Maxwell's equations", "James Clerk Maxwell"],
+      ["Laws of inheritance (genetics)", 1866, "Mendelian inheritance", "Gregor Mendel"],
+      ["Periodic table", 1869, null, "Dmitri Mendeleev"],
+      ["Rabies vaccine", 1885, null, "Louis Pasteur"],
+      ["X-rays", 1895, "X-ray", "Wilhelm Röntgen"],
+      ["Radioactivity", 1896, "Radioactive decay", "Henri Becquerel"],
+      ["The electron", 1897, "Electron", "J. J. Thomson"],
+      ["Quantum theory", 1900, "Planck's law", "Max Planck"],
+      ["Special relativity (E = mc²)", 1905, "Special relativity", "Albert Einstein"],
+      ["Superconductivity", 1911, null, "Heike Kamerlingh Onnes"],
+      ["Continental drift", 1912, null, "Alfred Wegener"],
+      ["Bohr model of the atom", 1913, null, "Niels Bohr"],
+      ["General relativity", 1915, null, "Albert Einstein"],
+      ["Insulin isolated", 1921, "Insulin", "Banting & Best"],
+      ["Bose–Einstein statistics", 1924, null, "Satyendra Nath Bose"],
+      ["Schrödinger equation", 1926, null, "Erwin Schrödinger"],
+      ["Uncertainty principle", 1927, null, "Werner Heisenberg"],
+      ["Penicillin", 1928, null, "Alexander Fleming"],
+      ["Raman effect", 1928, "Raman scattering", "C. V. Raman"],
+      ["Expanding universe (Hubble's law)", 1929, "Hubble's law", "Edwin Hubble"],
+      ["Pluto discovered", 1930, "Pluto", "Clyde Tombaugh"],
+      ["Chandrasekhar limit", 1930, null, "Subrahmanyan Chandrasekhar"],
+      ["The neutron", 1932, "Neutron", "James Chadwick"],
+      ["Antimatter (the positron)", 1932, "Positron", "Carl Anderson"],
+      ["Dark matter", 1933, null, "Fritz Zwicky"],
+      ["Nuclear fission", 1938, null, "Hahn, Strassmann & Meitner"],
+      ["DNA double helix", 1953, "Nucleic acid double helix", "Watson, Crick & Franklin"],
+      ["Quarks", 1964, "Quark", "Gell-Mann & Zweig"],
+      ["Higgs mechanism proposed", 1964, "Higgs mechanism", "Peter Higgs & others"],
+      ["Cosmic microwave background", 1965, null, "Penzias & Wilson"],
+      ["Pulsars", 1967, "Pulsar", "Jocelyn Bell Burnell"],
+      ["Hawking radiation", 1974, null, "Stephen Hawking"],
+      ["Ozone hole", 1985, "Ozone depletion", "Farman, Gardiner & Shanklin"],
+      ["Planet around a Sun-like star", 1995, "51 Pegasi b", "Mayor & Queloz"],
+      ["Dolly the cloned sheep", 1996, "Dolly (sheep)", "Roslin Institute"],
+      ["Dark energy (accelerating universe)", 1998, "Accelerating expansion of the universe", "Perlmutter, Schmidt & Riess"],
+      ["Human genome sequenced", 2003, "Human Genome Project", "Human Genome Project"],
+      ["Pluto demoted to dwarf planet", 2006, "IAU definition of planet", "International Astronomical Union"],
+      ["CRISPR gene editing", 2012, null, "Doudna & Charpentier"],
+      ["Higgs boson found", 2012, "Higgs boson", "CERN"],
+      ["Gravitational waves detected", 2015, "First observation of gravitational waves", "LIGO"],
+      ["First image of a black hole", 2019, "Messier 87", "Event Horizon Telescope"],
+    ],
+  },
+  {
+    id: "tech",
+    name: "Inventions & Tech",
+    emoji: "💡",
+    tagline: "Printing press to ChatGPT",
+    question: "Which came first?",
+    verb: "Came out",
+    kind: "thing",
+    scale: 2.5,
+    items: [
+      ["Printing press", 1440, null, "Johannes Gutenberg"],
+      ["Telescope", 1608, null, "Hans Lipperhey"],
+      ["Steam engine", 1712, "Newcomen atmospheric engine", "Thomas Newcomen"],
+      ["First hot-air balloon flight", 1783, "Montgolfier brothers", "Montgolfier brothers"],
+      ["Bicycle (the 'running machine')", 1817, "Dandy horse", "Karl Drais"],
+      ["First photograph", 1826, "View from the Window at Le Gras", "Nicéphore Niépce"],
+      ["Electric telegraph", 1837, "Electrical telegraph", "Morse & others"],
+      ["India's first passenger train", 1853, "Indian Railways", "Bombay to Thane"],
+      ["Dynamite", 1867, null, "Alfred Nobel"],
+      ["Typewriter", 1868, "Sholes and Glidden typewriter", "Christopher Sholes"],
+      ["Telephone", 1876, null, "Alexander Graham Bell"],
+      ["Phonograph", 1877, null, "Thomas Edison"],
+      ["Practical light bulb", 1879, "Incandescent light bulb", "Thomas Edison"],
+      ["Motor car", 1886, "Benz Patent-Motorwagen", "Karl Benz"],
+      ["Coca-Cola", 1886, null, "John Pemberton"],
+      ["Radio", 1895, "Guglielmo Marconi", "Guglielmo Marconi"],
+      ["First powered aeroplane flight", 1903, "Wright Flyer", "Wright brothers"],
+      ["Ford Model T", 1908, null, "Henry Ford"],
+      ["Modern zipper", 1913, "Zipper", "Gideon Sundback"],
+      ["Television demonstrated", 1926, "John Logie Baird", "John Logie Baird"],
+      ["Jet engine", 1937, null, "Frank Whittle"],
+      ["ENIAC computer", 1946, "ENIAC", "Penn engineers"],
+      ["Transistor", 1947, null, "Bell Labs"],
+      ["Microwave oven", 1947, null, "Raytheon"],
+      ["Instant camera", 1948, null, "Polaroid"],
+      ["Credit card", 1950, "Diners Club International", "Diners Club"],
+      ["Sputnik 1", 1957, null, "Soviet Union"],
+      ["Integrated circuit (microchip)", 1958, "Integrated circuit", "Jack Kilby"],
+      ["Doordarshan", 1959, null, "India's TV broadcaster"],
+      ["Laser", 1960, null, "Theodore Maiman"],
+      ["First human in space", 1961, "Yuri Gagarin", "Yuri Gagarin"],
+      ["Moon landing", 1969, "Apollo 11", "Apollo 11"],
+      ["ARPANET (the internet's ancestor)", 1969, "ARPANET", "US DARPA"],
+      ["Email", 1971, null, "Ray Tomlinson"],
+      ["Microprocessor", 1971, "Intel 4004", "Intel"],
+      ["Pong", 1972, null, "Atari"],
+      ["First mobile phone call", 1973, "Motorola DynaTAC", "Martin Cooper"],
+      ["Rubik's Cube", 1974, null, "Ernő Rubik"],
+      ["Aryabhata, India's first satellite", 1975, "Aryabhata (satellite)", "ISRO"],
+      ["Apple II", 1977, null, "Apple"],
+      ["Sony Walkman", 1979, "Walkman", "Sony"],
+      ["Pac-Man", 1980, null, "Namco"],
+      ["IBM PC", 1981, "IBM Personal Computer", "IBM"],
+      ["Compact disc", 1982, null, "Sony & Philips"],
+      ["Nintendo Famicom / NES", 1983, "Nintendo Entertainment System", "Nintendo"],
+      ["Apple Macintosh", 1984, "Macintosh 128K", "Apple"],
+      ["Windows 1.0", 1985, null, "Microsoft"],
+      ["Game Boy", 1989, null, "Nintendo"],
+      ["World Wide Web goes public", 1991, "World Wide Web", "Tim Berners-Lee"],
+      ["First SMS text message", 1992, "SMS", "Vodafone"],
+      ["Amazon", 1994, "Amazon (company)", "Jeff Bezos"],
+      ["PlayStation", 1994, "PlayStation (console)", "Sony"],
+      ["GPS fully operational", 1995, "Global Positioning System", "US Air Force"],
+      ["Netflix", 1997, null, "Hastings & Randolph"],
+      ["Wi-Fi standard", 1997, "Wi-Fi", "IEEE 802.11"],
+      ["Google", 1998, null, "Page & Brin"],
+      ["Wikipedia", 2001, null, "Wales & Sanger"],
+      ["iPod", 2001, null, "Apple"],
+      ["Facebook", 2004, null, "Mark Zuckerberg"],
+      ["YouTube", 2005, null, "Hurley, Chen & Karim"],
+      ["Twitter", 2006, null, "Jack Dorsey & co."],
+      ["iPhone", 2007, "IPhone (1st generation)", "Apple"],
+      ["Bitcoin", 2009, null, "Satoshi Nakamoto"],
+      ["WhatsApp", 2009, null, "Koum & Acton"],
+      ["Instagram", 2010, null, "Systrom & Krieger"],
+      ["Aadhaar", 2010, null, "UIDAI"],
+      ["Mangalyaan (Mars Orbiter) launch", 2013, "Mars Orbiter Mission", "ISRO"],
+      ["Reliance Jio", 2016, "Jio", "Reliance"],
+      ["UPI payments", 2016, "Unified Payments Interface", "NPCI"],
+      ["ChatGPT", 2022, null, "OpenAI"],
+      ["Chandrayaan-3 Moon landing", 2023, "Chandrayaan-3", "ISRO"],
+    ],
+  },
+];
+
+</script>
+  <script>
+(() => {
+  "use strict";
+
+  const ROUNDS = 7;
+  const TIME_LIMIT = 15; // seconds for the speed bonus
+  const $ = (id) => document.getElementById(id);
+
+  // Target gap between the two items (in years, multiplied by the topic's scale) per round.
+  const MODES = {
+    climb:  { name: "Time Warp", desc: "Easy → brutal", base: (q) => 100 + q * 25,
+              gaps: [[35, 99], [22, 50], [14, 30], [8, 18], [4, 10], [2, 6], [0, 3]] },
+    easy:   { name: "Easy", desc: "Decades apart", base: () => 100,
+              gaps: [[30, 99], [25, 80], [20, 70], [18, 60], [15, 50], [12, 40], [10, 35]] },
+    medium: { name: "Medium", desc: "Years apart", base: () => 150,
+              gaps: [[15, 40], [12, 30], [10, 25], [8, 20], [6, 15], [5, 12], [4, 10]] },
+    hard:   { name: "Hard", desc: "Neck and neck", base: () => 200,
+              gaps: [[3, 8], [2, 6], [2, 5], [1, 4], [1, 3], [0, 2], [0, 1.5]] },
+  };
+  const TIERS = ["Warm-up", "Easy peasy", "Hmm…", "Getting tricky", "Spicy 🌶️", "Very spicy 🌶️🌶️", "Final boss 💀"];
+  const RANKS = [
+    [7, "Time Lord 🕰️"], [6, "Chrono Champ 🏅"], [5, "Nostalgia Ninja 🥷"],
+    [3, "History Buff 📚"], [1, "Time Tourist 🧳"], [0, "Lost in Time 🌀"],
+  ];
+  const QUIPS = {
+    ok: ["Nailed it!", "Time-travel certified.", "Sharp!", "You were there, weren't you?", "Too easy?", "Encyclopedia mode."],
+    no: ["Plot twist!", "History says no.", "Time is a flat circle.", "Oof.", "The timeline disagrees.", "Wrong era, friend."],
+    close: ["So close it hurts.", "Honestly? Brutal one.", "That was a coin flip."],
+  };
+  const FILMY = {
+    ok: ["Mogambo khush hua! 😈", "Ekdum jhakaas!", "All is well! 🎉", "Bahut hard, bahut hard!", "Picture abhi baaki hai…"],
+    no: ["Kitne aadmi the? 🔫", "Tareekh pe tareekh!", "Yeh haath mujhe de de, Thakur!", "Don't angry me! 😤", "Rishte mein toh hum… galat hain."],
+  };
+
+  // ---------- data prep ----------
+  const YEAR_MS = 365.2425 * 864e5;
+  const topics = window.WCF_TOPICS.map((t) => ({
+    ...t,
+    items: t.items.map(([title, when, wiki, sub], i) => {
+      const isDate = typeof when === "string";
+      const year = isDate ? +when.slice(0, 4) : when;
+      const v = isDate ? 1970 + Date.parse(when + "T12:00:00Z") / YEAR_MS : year + 0.5;
+      return { id: t.id + ":" + i, title, year, date: isDate ? when : null, wiki: wiki || null, sub: sub || null, v };
+    }),
+  }));
+
+  // ---------- persistence (all best-effort) ----------
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem("wcf:" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem("wcf:" + k, JSON.stringify(v)); } catch {} },
+  };
+
+  // ---------- RNG ----------
+  function mulberry32(a) {
+    return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+  const todayKey = () => new Date().toISOString().slice(0, 10);
+
+  // ---------- images from Wikipedia ----------
+  const API = "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&origin=*&action=query&redirects=1";
+  const IMG_PARAMS = "&prop=pageimages|pageprops&piprop=thumbnail&pithumbsize=500&pilicense=any&ppprop=disambiguation";
+  const imgCache = new Map();
+
+  function candidates(topic, item) {
+    if (item.wiki) return [item.wiki];
+    if (topic.kind === "film") return [`${item.title} (${item.year} film)`, `${item.title} (film)`, item.title];
+    return [item.title];
+  }
+
+  async function resolveImage(topic, item) {
+    const key = "img:" + item.id + ":" + (item.wiki || item.title);
+    if (imgCache.has(key)) return imgCache.get(key);
+    const cached = store.get(key, undefined);
+    if (cached !== undefined) { const p = Promise.resolve(cached); imgCache.set(key, p); return p; }
+
+    const p = (async () => {
+      try {
+        const cands = candidates(topic, item);
+        const r = await fetch(API + IMG_PARAMS + "&titles=" + encodeURIComponent(cands.join("|")));
+        const j = await r.json();
+        const q = j.query || {};
+        const follow = (t) => {
+          for (const n of q.normalized || []) if (n.from === t) t = n.to;
+          for (const n of q.redirects || []) if (n.from === t) t = n.to;
+          return t;
+        };
+        const pages = new Map((q.pages || []).map((pg) => [pg.title, pg]));
+        for (const c of cands) {
+          const pg = pages.get(follow(c));
+          if (pg && !pg.missing && !(pg.pageprops && "disambiguation" in pg.pageprops)) {
+            const src = (pg.thumbnail && pg.thumbnail.source) || null;
+            if (src || item.wiki) { store.set(key, src); return src; }
+            break;
+          }
+        }
+        // Fallback: full-text search.
+        const term = topic.kind === "film" ? `${item.title} ${item.year} film` : item.title;
+        const s = await fetch(API + IMG_PARAMS + "&generator=search&gsrlimit=1&gsrsearch=" + encodeURIComponent(term));
+        const sj = await s.json();
+        const pg = ((sj.query && sj.query.pages) || [])[0];
+        const src = (pg && pg.thumbnail && pg.thumbnail.source) || null;
+        store.set(key, src);
+        return src;
+      } catch {
+        return null; // offline / blocked: show the title card, don't cache
+      }
+    })();
+    imgCache.set(key, p);
+    return p;
+  }
+
+  // ---------- state ----------
+  let state = {
+    topicId: store.get("topic", "bollywood"),
+    mode: store.get("mode", "climb"),
+  };
+  let game = null;
+  let timerRAF = 0;
+
+  // ---------- sound ----------
+  let actx = null;
+  function beep(freqs, dur = 0.12, type = "sine", gap = 0.08, vol = 0.12) {
+    if (store.get("mute", false)) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      freqs.forEach((f, i) => {
+        const o = actx.createOscillator(), g = actx.createGain();
+        const t0 = actx.currentTime + i * gap;
+        o.type = type; o.frequency.value = f;
+        g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        o.connect(g).connect(actx.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+      });
+    } catch {}
+  }
+  const sfx = {
+    pick: () => beep([520], 0.06, "triangle"),
+    ok: () => beep([523, 659, 784], 0.16, "triangle"),
+    streak: () => beep([523, 659, 784, 1047], 0.14, "square", 0.07, 0.06),
+    no: () => beep([220, 160], 0.22, "sawtooth", 0.12, 0.07),
+    tick: () => beep([880], 0.03, "square", 0, 0.03),
+    fanfare: () => beep([392, 523, 659, 784, 1047], 0.2, "triangle", 0.11),
+  };
+
+  // ---------- confetti ----------
+  const cv = $("confetti"), cx = cv.getContext("2d");
+  let parts = [], confRAF = 0;
+  function confetti(n = 90, x = innerWidth / 2, y = innerHeight / 2) {
+    cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio;
+    cx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    const cols = ["#ffc53d", "#ff3d8b", "#3de0ff", "#2fe08a", "#ffffff", "#a66bff"];
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, sp = 4 + Math.random() * 9;
+      parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 6, r: 4 + Math.random() * 5,
+        c: cols[i % cols.length], rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, life: 90 + Math.random() * 40 });
+    }
+    if (!confRAF) confRAF = requestAnimationFrame(stepConfetti);
+  }
+  function stepConfetti() {
+    cx.clearRect(0, 0, innerWidth, innerHeight);
+    parts = parts.filter((p) => p.life-- > 0 && p.y < innerHeight + 40);
+    for (const p of parts) {
+      p.vy += 0.28; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot); cx.globalAlpha = Math.min(1, p.life / 30);
+      cx.fillStyle = p.c; cx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); cx.restore();
+    }
+    confRAF = parts.length ? requestAnimationFrame(stepConfetti) : 0;
+  }
+
+  // ---------- helpers ----------
+  const topic = () => topics.find((t) => t.id === state.topicId) || topics[0];
+  const pick = (arr, rnd = Math.random) => arr[Math.floor(rnd() * arr.length)];
+  const fmtDate = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function show(id) {
+    document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === id));
+    scrollTo({ top: 0 });
+  }
+  function toast(msg) {
+    const t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+  function gapText(a, b) {
+    const d = Math.abs(a.v - b.v);
+    if (a.date && b.date && d < 1) {
+      const days = Math.round(d * 365.2425);
+      return days <= 1 ? "Born a day apart!" : `Just ${days} days apart!`;
+    }
+    if (!a.date && !b.date) {
+      const y = Math.abs(a.year - b.year);
+      return `${y} year${y === 1 ? "" : "s"} apart`;
+    }
+    const y = Math.round(d);
+    return y === 0 ? "Less than a year apart" : `${y} year${y === 1 ? "" : "s"} apart`;
+  }
+
+  // ---------- pair selection ----------
+  function makePair(t, q, used, rnd) {
+    const [lo0, hi0] = MODES[game.mode].gaps[q];
+    let lo = lo0 * t.scale, hi = hi0 * t.scale;
+    const pool = t.items.filter((it) => !used.has(it.id));
+    const valid = (a, b) => {
+      if (a.title === b.title) return false; // two films called "Devdas" side by side would be confusing
+      if (!a.date || !b.date) { if (a.year === b.year) return false; }
+      else if (a.date === b.date) return false;
+      const g = Math.abs(a.v - b.v);
+      return g >= lo && g <= hi;
+    };
+    for (let widen = 0; widen < 12; widen++) {
+      for (let tries = 0; tries < 60; tries++) {
+        const a = pick(pool, rnd);
+        const opts = pool.filter((b) => b !== a && valid(a, b));
+        if (opts.length) {
+          const b = pick(opts, rnd);
+          return rnd() < 0.5 ? [a, b] : [b, a];
+        }
+      }
+      lo *= 0.7; hi = hi * 1.35 + 1;
+    }
+    const a = pick(pool, rnd); // last resort
+    const b = pick(pool.filter((x) => x.year !== a.year), rnd);
+    return [a, b];
+  }
+
+  // ---------- home ----------
+  function renderHome() {
+    $("topics").innerHTML = topics.map((t) => `
+      <button class="topic ${t.id === state.topicId ? "sel" : ""}" data-topic="${t.id}">
+        <div class="em">${t.emoji}</div><div class="nm">${esc(t.name)}</div>
+        <div class="tg">${esc(t.tagline)} · ${t.items.length}</div>
+      </button>`).join("");
+    $("modes").innerHTML = Object.entries(MODES).map(([k, m]) => `
+      <button class="mode ${k === state.mode ? "sel" : ""}" data-mode="${k}"><b>${m.name}</b><small>${m.desc}</small></button>`).join("");
+    const best = store.get(`best:${state.topicId}:${state.mode}`, null);
+    const daily = store.get(`daily:${state.topicId}:${todayKey()}`, null);
+    $("best").textContent = [
+      best ? `🏆 Best ${topic().name} · ${MODES[state.mode].name}: ${best.score} pts (${best.right}/7)` : "",
+      daily ? `📅 Today's daily: ${daily.score} pts` : "",
+    ].filter(Boolean).join("   ");
+    $("daily").textContent = daily ? "📅 Daily done ✓" : "📅 Daily Challenge";
+  }
+  $("topics").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-topic]"); if (!b) return;
+    state.topicId = b.dataset.topic; store.set("topic", state.topicId); sfx.pick(); renderHome();
+  });
+  $("modes").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-mode]"); if (!b) return;
+    state.mode = b.dataset.mode; store.set("mode", state.mode); sfx.pick(); renderHome();
+  });
+
+  // ---------- game ----------
+  function startGame(daily = false) {
+    const t = topic();
+    const seed = daily ? hash(t.id + todayKey()) : (Math.random() * 2 ** 32) >>> 0;
+    const rnd = mulberry32(seed);
+    game = { t, mode: daily ? "climb" : state.mode, daily, rnd, q: 0, score: 0, streak: 0, bestStreak: 0,
+      peeks: 1, results: [], pairs: [], locked: false };
+    const used = new Set();
+    for (let q = 0; q < ROUNDS; q++) {
+      const pair = makePair(t, q, used, rnd);
+      pair.forEach((it) => used.add(it.id));
+      game.pairs.push(pair);
+    }
+    // warm up all posters in the background
+    game.pairs.flat().forEach((it) => resolveImage(t, it).then((src) => { if (src) new Image().src = src; }));
+    show("game");
+    renderRound();
+  }
+
+  function fallbackHTML(t, item) {
+    const h = hash(item.title);
+    const c1 = `hsl(${h % 360} 70% 38%)`, c2 = `hsl(${(h >> 8) % 360} 75% 22%)`;
+    return `<div class="fallback" style="background:linear-gradient(150deg,${c1},${c2})">
+      <div><span class="big-em">${t.emoji}</span>${esc(item.title)}</div></div>`;
+  }
+
+  function fillCard(el, item) {
+    const t = game.t;
+    el.className = "card " + t.kind;
+    el.disabled = false;
+    el.style.animation = "none"; void el.offsetWidth; el.style.animation = "";
+    el.innerHTML = `
+      <div class="poster shimmer">${fallbackHTML(t, item)}<img alt="" draggable="false" /><div class="reveal"></div></div>
+      <div class="meta"><div class="t">${esc(item.title)}</div>${item.sub && item.sub !== "baptised" ? `<div class="s">${esc(item.sub)}</div>` : ""}</div>`;
+    const img = el.querySelector("img"), poster = el.querySelector(".poster");
+    img.alt = item.title;
+    img.onload = () => { img.classList.add("on"); poster.classList.remove("shimmer"); };
+    img.onerror = () => { img.remove(); poster.classList.remove("shimmer"); };
+    resolveImage(t, item).then((src) => {
+      if (el.dataset.item !== item.id) return;
+      if (src) img.src = src; else { img.remove(); poster.classList.remove("shimmer"); }
+    });
+    el.dataset.item = item.id;
+  }
+
+  function renderRound() {
+    const g = game, [a, b] = g.pairs[g.q];
+    g.locked = false; g.peeked = false;
+    $("dots").innerHTML = Array.from({ length: ROUNDS }, (_, i) => {
+      const r = g.results[i];
+      return `<span class="dot ${r ? (r.ok ? "ok" : "no") : i === g.q ? "cur" : ""}"></span>`;
+    }).join("");
+    $("score").textContent = g.score;
+    $("streak").textContent = g.streak >= 2 ? `🔥${g.streak}` : "";
+    const tierColor = ["#2fe08a", "#7be05a", "#c8e03d", "#ffc53d", "#ff8a3d", "#ff5a3d", "#ff3d8b"][g.q];
+    $("tier").textContent = `Round ${g.q + 1}/7 · ${g.mode === "climb" ? TIERS[g.q] : MODES[g.mode].name}${g.daily ? " · Daily" : ""}`;
+    $("tier").style.color = tierColor;
+    $("question").textContent = g.t.question;
+    fillCard($("cardA"), a);
+    fillCard($("cardB"), b);
+    $("verdict").innerHTML = ""; $("verdict").className = "verdict";
+    $("next").classList.add("hidden");
+    $("peek").classList.remove("hidden");
+    $("peek").disabled = g.peeks <= 0;
+    $("peek").textContent = g.peeks > 0 ? "👀 Peek a decade (1 left)" : "👀 No peeks left";
+    startTimer();
+  }
+
+  function startTimer() {
+    cancelAnimationFrame(timerRAF);
+    const bar = $("timerbar"), t0 = performance.now();
+    let lastTick = TIME_LIMIT;
+    game.t0 = t0;
+    const step = (now) => {
+      const left = Math.max(0, TIME_LIMIT - (now - t0) / 1000);
+      bar.style.transform = `scaleX(${left / TIME_LIMIT})`;
+      bar.style.backgroundPosition = `${(left / TIME_LIMIT) * 100}% 0`;
+      if (left <= 3 && Math.ceil(left) < lastTick && left > 0) { lastTick = Math.ceil(left); sfx.tick(); }
+      if (left > 0 && !game.locked) timerRAF = requestAnimationFrame(step);
+    };
+    timerRAF = requestAnimationFrame(step);
+  }
+
+  function countUp(el, to, from) {
+    const dur = 700, t0 = performance.now();
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(from + (to - from) * e);
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  function answer(side) {
+    const g = game;
+    if (!g || g.locked) return;
+    g.locked = true;
+    cancelAnimationFrame(timerRAF);
+    const pair = g.pairs[g.q];
+    const olderIdx = pair[0].v < pair[1].v ? 0 : 1;
+    const ok = side === olderIdx;
+    const elapsed = (performance.now() - g.t0) / 1000;
+    const speed = Math.max(0, 1 - elapsed / TIME_LIMIT);
+
+    let pts = 0;
+    if (ok) {
+      g.streak++; g.bestStreak = Math.max(g.bestStreak, g.streak);
+      const mult = g.streak >= 6 ? 2 : g.streak >= 4 ? 1.5 : g.streak >= 2 ? 1.2 : 1;
+      pts = Math.round((MODES[g.mode].base(g.q) * (1 + 0.5 * speed) * mult) / (g.peeked ? 2 : 1));
+      g.score += pts;
+    } else {
+      g.streak = 0;
+    }
+    g.results[g.q] = { ok, pts, pair, olderIdx };
+
+    // reveal both cards
+    const cards = [$("cardA"), $("cardB")];
+    const minYear = Math.min(pair[0].year, pair[1].year);
+    cards.forEach((el, i) => {
+      el.disabled = true;
+      const it = pair[i];
+      const older = i === olderIdx;
+      el.classList.add("revealed", older ? "older" : "newer");
+      if (i === side) el.classList.add(ok ? "right" : "wrong");
+      else el.classList.add("dim");
+      const rv = el.querySelector(".reveal");
+      rv.innerHTML = `<div class="lbl">${esc(g.t.verb)}</div><div class="yr">${minYear - 30}</div>
+        ${it.date ? `<div class="dt">${fmtDate(it.date)}${it.sub === "baptised" ? " (baptised)" : ""}</div>` : ""}
+        <div class="tag">${older ? "⏳ Came first" : "Later"}</div>`;
+      countUp(rv.querySelector(".yr"), it.year, Math.max(minYear - 30, it.year - 40));
+    });
+
+    const d = Math.abs(pair[0].v - pair[1].v);
+    const filmy = g.t.id === "bollywood";
+    const quip = ok ? pick(filmy ? FILMY.ok : QUIPS.ok) : (d < 2.5 * g.t.scale && !filmy ? pick(QUIPS.close) : pick(filmy ? FILMY.no : QUIPS.no));
+    $("verdict").className = "verdict show";
+    $("verdict").innerHTML = `
+      <div class="head ${ok ? "ok" : "no"}">${ok ? "Correct!" : "Nope!"} ${ok ? `<span class="pts">+${pts}</span>` : ""}</div>
+      <div class="gap">${esc(gapText(pair[0], pair[1]))}${ok && g.streak >= 2 ? ` · 🔥 ${g.streak} streak` : ""}${ok && speed > 0.6 ? " · ⚡ speedy" : ""}</div>
+      <div class="quip">${esc(quip)}</div>`;
+    $("score").textContent = g.score;
+    $("streak").textContent = g.streak >= 2 ? `🔥${g.streak}` : "";
+    $("streak").classList.remove("pop"); void $("streak").offsetWidth; $("streak").classList.add("pop");
+    document.querySelectorAll(".dot")[g.q].className = "dot " + (ok ? "ok" : "no");
+
+    if (ok) {
+      const r = cards[side].getBoundingClientRect();
+      confetti(g.streak >= 3 ? 140 : 70, r.left + r.width / 2, r.top + r.height / 3);
+      g.streak >= 3 ? sfx.streak() : sfx.ok();
+      if (navigator.vibrate) navigator.vibrate(30);
+    } else {
+      sfx.no();
+      if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
+    }
+    $("peek").classList.add("hidden");
+    $("next").classList.remove("hidden");
+    $("next").textContent = g.q === ROUNDS - 1 ? "See results 🏁" : "Next ▶";
+    $("next").focus({ preventScroll: true });
+  }
+
+  function peek() {
+    const g = game;
+    if (!g || g.locked || g.peeks <= 0) return;
+    g.peeks--; g.peeked = true;
+    const i = Math.floor(Math.random() * 2);
+    const it = g.pairs[g.q][i];
+    const el = [$("cardA"), $("cardB")][i].querySelector(".poster");
+    const badge = document.createElement("div");
+    badge.className = "peekbadge";
+    badge.textContent = g.t.scale > 2 && it.year < 1900 ? `${Math.floor(it.year / 100) + 1}th century` : `${Math.floor(it.year / 10) * 10}s`;
+    el.appendChild(badge);
+    $("peek").disabled = true;
+    $("peek").textContent = "👀 Peeked (points halved)";
+    sfx.pick();
+  }
+
+  function next() {
+    if (!game || !game.locked) return;
+    if (game.q < ROUNDS - 1) { game.q++; renderRound(); }
+    else finish();
+  }
+
+  // ---------- results ----------
+  function finish() {
+    const g = game;
+    const right = g.results.filter((r) => r.ok).length;
+    const rank = RANKS.find(([n]) => right >= n)[1];
+    const bestKey = `best:${g.t.id}:${g.mode}`;
+    const prev = store.get(bestKey, null);
+    const isBest = !prev || g.score > prev.score;
+    if (isBest) store.set(bestKey, { score: g.score, right });
+    if (g.daily) store.set(`daily:${g.t.id}:${todayKey()}`, { score: g.score, right });
+
+    $("rTopic").textContent = `${g.t.emoji} ${g.t.name} · ${g.daily ? "Daily " + todayKey() : MODES[g.mode].name}`;
+    $("rTitle").textContent = rank;
+    $("rRight").textContent = `${right} / 7 correct · best streak ${g.bestStreak}`;
+    $("rGrid").textContent = g.results.map((r) => (r.ok ? "🟩" : "🟥")).join("");
+    $("rBest").textContent = isBest && g.score > 0 ? (prev ? "✨ New personal best!" : "✨ First record set!") : prev ? `Best: ${prev.score}` : "";
+    countUp($("rScore"), g.score, 0);
+    $("recap").innerHTML = g.results.map((r, i) => {
+      const [o, n] = r.olderIdx === 0 ? r.pair : [r.pair[1], r.pair[0]];
+      return `<li class="${r.ok ? "" : "no"}"><span class="n">${i + 1}</span>
+        <span class="pair">${esc(o.title)} <b>${o.year}</b> → ${esc(n.title)} <b>${n.year}</b></span>
+        <span class="res">${r.ok ? "✅" : "❌"}</span></li>`;
+    }).join("");
+    show("results");
+    if (right >= 5) { sfx.fanfare(); setTimeout(() => confetti(180, innerWidth / 2, innerHeight / 3), 200); }
+  }
+
+  async function share() {
+    const g = game; if (!g) return;
+    const right = g.results.filter((r) => r.ok).length;
+    const text = `Which Came First? ${g.t.emoji} ${g.t.name} · ${g.daily ? "Daily " + todayKey() : MODES[g.mode].name}\n` +
+      `${g.results.map((r) => (r.ok ? "🟩" : "🟥")).join("")} ${right}/7 · ${g.score} pts\n` +
+      `${RANKS.find(([n]) => right >= n)[1]}` + (location.protocol.startsWith("http") ? `\n${location.href.split("#")[0]}` : "");
+    try {
+      if (navigator.share) { await navigator.share({ text }); return; }
+      await navigator.clipboard.writeText(text); toast("Copied to clipboard!");
+    } catch { toast("Couldn't share — screenshot it! 📸"); }
+  }
+
+  // ---------- wiring ----------
+  $("play").onclick = () => startGame(false);
+  $("daily").onclick = () => startGame(true);
+  $("cardA").onclick = () => answer(0);
+  $("cardB").onclick = () => answer(1);
+  $("next").onclick = next;
+  $("peek").onclick = peek;
+  $("quit").onclick = () => { cancelAnimationFrame(timerRAF); game = null; renderHome(); show("home"); };
+  $("again").onclick = () => startGame(false);
+  $("menu").onclick = () => { renderHome(); show("home"); };
+  $("share").onclick = share;
+  document.addEventListener("keydown", (e) => {
+    if (!$("game").classList.contains("active")) return;
+    if (e.key === "ArrowLeft" || e.key === "1") answer(0);
+    else if (e.key === "ArrowRight" || e.key === "2") answer(1);
+    else if ((e.key === "Enter" || e.key === " ") && game && game.locked) { e.preventDefault(); next(); }
+    else if (e.key === "p") peek();
+  });
+
+  // Debug/test hook: window.WCF exposes data for console tinkering.
+  window.WCF = { topics, MODES, makePairs: (tid, mode) => {
+    state.topicId = tid; state.mode = mode; startGame(false); return game.pairs;
+  } };
+
+  renderHome();
+})();
+
+</script>
+</body>
+</html>

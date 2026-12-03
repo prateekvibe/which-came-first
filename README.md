@@ -4,7 +4,7 @@ A timeline guessing game. Two cards, one question: **which came first?** Play so
 
 **Play:** open `which-came-first.html` in any browser. It's one self-contained file with nothing to install. Posters and photos load live from Wikipedia, so you need internet for images.
 
-## Topics: 9,619 items
+## Topics: 10,705 items
 | Topic | Question | Items |
 |---|---|---|
 | 🎲 Everything Mix | A different topic every round | all |
@@ -24,4 +24,4 @@ A timeline guessing game. Two cards, one question: **which came first?** Play so
 | 🏷️ Brands & Companies | Which was founded first? | 460 |
 | 🔭 Science & Space | Which came first? | 187 |
 | 💡 Inventions & Tech | Which came first? | 192 |
-| 🎶 Bollywood Songs | Which song came out first? | 105 |
+| 🎶 Bollywood Songs | Which song came out first? | 1,191 |

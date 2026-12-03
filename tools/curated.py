@@ -395,6 +395,6 @@ def _add(topic, rows, pop=150):
 
 _add("india", _m.INDIA_MORE)
 _add("world", _m.WORLD_MORE)
-_add("bsongs", _m.BOLLYWOOD_SONGS)
+# Bollywood songs are built in build_data.bollywood_song_rows()
 _add("landmarks", _m.LANDMARKS_MORE, 160)
 _add("tv", _m.INDIAN_TV_MORE, 120)

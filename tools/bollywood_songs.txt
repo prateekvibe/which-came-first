@@ -1,0 +1,460 @@
+# Bollywood songs, grouped by film. Format:  Wikipedia film article :: song; song; ...
+# The year comes from the film's release date on Wikidata (tools/build_data.py), not from this file.
+# Lines starting with "@YEAR Song :: Singer" are non-film songs (Indipop etc.) with an explicit year.
+
+Barsaat (1949 film) :: Jiya Bekarar Hai; Hawa Mein Udta Jaye; Barsaat Mein Humse Mile Tum
+Mahal (1949 film) :: Aayega Aanewala
+Andaz (1949 film) :: Uthaye Ja Unke Sitam; Hum Aaj Kahin Dil Kho Baithe
+Awaara :: Awara Hoon; Ghar Aaya Mera Pardesi; Dum Bhar Jo Udhar Munh Phere
+Albela (1951 film) :: Shola Jo Bhadke; Dheere Se Aaja Ri Akhiyan Mein
+Baiju Bawra (film) :: Man Tarpat Hari Darshan Ko Aaj; O Duniya Ke Rakhwale; Tu Ganga Ki Mauj
+Aan (film) :: Dil Mein Chhupake Pyar Ka
+Anarkali (1953 film) :: Yeh Zindagi Usi Ki Hai
+Do Bigha Zamin :: Dharti Kahe Pukar Ke
+Aar Paar :: Babuji Dheere Chalna; Kabhi Aar Kabhi Paar
+Nagin (1954 film) :: Man Dole Mera Tan Dole
+Jagriti :: Aao Bachcho Tumhe Dikhaye; De Di Humein Azadi
+Shree 420 :: Mera Joota Hai Japani; Pyar Hua Ikrar Hua; Ramaiya Vastavaiya; Ichak Dana Bichak Dana
+Mr. & Mrs. '55 :: Jaane Kahan Mera Jigar Gaya Ji; Thandi Hawa Kali Ghata
+Devdas (1955 Hindi film) :: Mitwa Lagi Re Yeh Kaisi
+Jhanak Jhanak Payal Baaje :: Jhanak Jhanak Payal Baaje
+C.I.D. (1956 film) :: Ae Dil Hai Mushkil Jeena Yahan; Leke Pehla Pehla Pyar; Kahin Pe Nigahen Kahin Pe Nishana
+Chori Chori (1956 film) :: Aaja Sanam Madhur Chandni Mein Hum; Yeh Raat Bheegi Bheegi; Jahan Main Jaati Hoon Wahin Chale Aate Ho
+Pyaasa :: Jinhe Naaz Hai Hind Par; Yeh Duniya Agar Mil Bhi Jaaye; Sar Jo Tera Chakraye; Jaane Kya Tune Kahi
+Naya Daur (1957 film) :: Ude Jab Jab Zulfen Teri; Maang Ke Saath Tumhara; Saathi Haath Badhana; Ye Desh Hai Veer Jawanon Ka
+Mother India :: Duniya Mein Hum Aaye Hain; Nagri Nagri Dware Dware; Holi Aayi Re Kanhai
+Tumsa Nahin Dekha (1957 film) :: Yoon To Humne Lakh Haseen Dekhe Hain; Jawaniyan Yeh Mast Mast Bin Piye
+Paying Guest (1957 film) :: Chhod Do Aanchal Zamana Kya Kahega; Mana Janab Ne Pukara Nahin
+Chalti Ka Naam Gaadi :: Ek Ladki Bheegi Bhaagi Si; Haal Kaisa Hai Janaab Ka; Babu Samjho Ishare; Main Sitaron Ka Tarana
+Madhumati :: Aaja Re Pardesi; Suhana Safar Aur Yeh Mausam Haseen; Dil Tadap Tadap Ke Keh Raha Hai; Zulmi Sang Aankh Ladi
+Howrah Bridge (film) :: Aaiye Meharban; Mera Naam Chin Chin Chu
+Phagun (1958 film) :: Ek Pardesi Mera Dil Le Gaya
+Kaagaz Ke Phool :: Waqt Ne Kiya Kya Haseen Sitam
+Anari (1959 film) :: Sab Kuch Seekha Humne; Kisi Ki Muskurahaton Pe Ho Nisar; Dil Ki Nazar Se
+Navrang :: Arre Ja Re Hat Natkhat; Aa Dil Se Dil Mila Le
+Dil Deke Dekho :: Dil Deke Dekho Title
+Mughal-e-Azam :: Pyar Kiya To Darna Kya; Mohe Panghat Pe; Teri Mehfil Mein Qismat Aazmakar; Jab Raat Hai Aisi Matwali
+Chaudhvin Ka Chand :: Chaudhvin Ka Chand Ho
+Barsaat Ki Raat :: Zindagi Bhar Nahi Bhoolegi; Na To Karvan Ki Talash Hai
+Kala Bazar :: Khoya Khoya Chand; Apni To Har Aah Ek Toofan Hai
+Jis Desh Men Ganga Behti Hai :: Mera Naam Raju Gharana Anaam; Aa Ab Laut Chalen
+Chhalia :: Dum Dum Diga Diga
+Junglee (1961 film) :: Yahoo! Chahe Koi Mujhe Junglee Kahe; Ehsaan Tera Hoga Mujh Par
+Gunga Jumna :: Nain Lad Jaihen; Do Hanson Ka Joda
+Hum Dono :: Main Zindagi Ka Saath Nibhata Chala Gaya; Abhi Na Jao Chhod Kar; Allah Tero Naam
+Kabuliwala (1961 film) :: Ae Mere Pyare Watan
+Sahib Bibi Aur Ghulam :: Na Jao Saiyan Chhuda Ke Baiyan; Piya Aiso Jiya Mein
+Bees Saal Baad :: Kahin Deep Jale Kahin Dil; Bekarar Karke Hamen Yun Na Jaiye
+Professor (1962 film) :: Ae Gulbadan; Awaaz Deke Hamen Tum Bulao
+China Town (1962 film) :: Baar Baar Dekho Hazaar Baar Dekho
+Bandini (film) :: Mora Gora Ang Lai Le; O Re Majhi
+Mere Mehboob :: Mere Mehboob Tujhe Meri Mohabbat Ki Kasam
+Taj Mahal (1963 film) :: Jo Wada Kiya Woh Nibhana Padega; Paon Chhoo Lene Do
+Woh Kaun Thi? :: Lag Ja Gale; Naina Barse Rimjhim Rimjhim; Jo Humne Dastan Apni Sunai
+Sangam (1964 Hindi film) :: Dost Dost Na Raha; Bol Radha Bol Sangam Hoga Ki Nahin; Har Dil Jo Pyar Karega; Yeh Mera Prem Patra Padhkar
+Kashmir Ki Kali :: Yeh Chand Sa Roshan Chehra; Deewana Hua Badal; Isharon Isharon Mein Dil Lene Wale
+Dosti (1964 film) :: Chahunga Main Tujhe Saanjh Savere; Koi Jab Raah Na Paaye
+Haqeeqat (1964 film) :: Kar Chale Hum Fida
+Leader (1964 film) :: Apni Azadi Ko Hum Hargiz Mita Sakte Nahin
+Guide (film) :: Aaj Phir Jeene Ki Tamanna Hai; Gata Rahe Mera Dil; Piya Tose Naina Lage Re; Tere Mere Sapne; Din Dhal Jaye
+Waqt (1965 film) :: Ae Meri Zohra Jabeen; Aage Bhi Jaane Na Tu; Waqt Se Din Aur Raat
+Jab Jab Phool Khile :: Pardesiyon Se Na Akhiyan Milana; Ek Tha Gul Aur Ek Thi Bulbul; Yahan Main Ajnabi Hoon
+Himalay Ki God Mein :: Chand Si Mehbooba Ho Meri
+Shaheed (1965 film) :: Mera Rang De Basanti Chola; Ae Watan Ae Watan
+Teesri Manzil :: O Haseena Zulfon Wali; Aaja Aaja Main Hoon Pyar Tera; O Mere Sona Re
+Teesri Kasam :: Sajan Re Jhoot Mat Bolo
+Amrapali (film) :: Jaoon To Kahan Jaoon
+Mera Saaya :: Jhumka Gira Re; Tu Jahan Jahan Chalega
+Upkar :: Mere Desh Ki Dharti; Kasme Vaade Pyar Wafa
+An Evening in Paris :: Aasman Se Aaya Farishta; Raat Ke Humsafar
+Milan (1967 film) :: Sawan Ka Mahina Pawan Kare Sor; Ram Kare Aisa Ho Jaye
+Jewel Thief :: Hothon Pe Aisi Baat; Yeh Dil Na Hota Bechara; Aasman Ke Neeche
+Padosan :: Ek Chatur Naar; Mere Samne Wali Khidki Mein; Kehna Hai Kehna Hai
+Brahmachari (1968 film) :: Aaj Kal Tere Mere Pyar Ke Charche; Dil Ke Jharokhe Mein
+Aradhana (1969 film) :: Mere Sapno Ki Rani; Roop Tera Mastana; Kora Kagaz Tha Yeh Man Mera; Gun Guna Rahe Hain Bhanware
+Do Raaste :: Bindiya Chamkegi; Yeh Reshmi Zulfen
+Khamoshi (1969 film) :: Tum Pukar Lo; Woh Shaam Kuch Ajeeb Thi
+Johny Mera Naam :: O Mere Raja; Pal Bhar Ke Liye Koi Hame Pyar Karle
+Purab Aur Paschim :: Hai Preet Jahan Ki Reet Sada; Koi Jab Tumhara Hriday Tod De
+Mera Naam Joker :: Jeena Yahan Marna Yahan; Ae Bhai Zara Dekh Ke Chalo
+Kati Patang :: Yeh Shaam Mastani; Pyar Diwana Hota Hai; Yeh Jo Mohabbat Hai
+Safar (1970 film) :: Zindagi Ka Safar; Jeevan Se Bhari Teri Aankhen
+Sachaa Jhutha :: Meri Pyari Behaniya Banegi Dulhaniya
+Anand (1971 film) :: Zindagi Kaisi Hai Paheli; Kahin Door Jab Din Dhal Jaye; Maine Tere Liye Hi Saat Rang Ke
+Hare Rama Hare Krishna (film) :: Dum Maro Dum; Phoolon Ka Taron Ka; Kanchi Re Kanchi Re
+Caravan (1971 film) :: Piya Tu Ab To Aaja; Chadhti Jawani Meri Chaal Mastani
+Amar Prem :: Chingari Koi Bhadke; Kuch To Log Kahenge; Yeh Kya Hua
+Haathi Mere Saathi :: Chal Chal Chal Mere Haathi; Nafrat Ki Duniya Ko Chhodke
+Mere Apne :: Koi Hota Jisko Apna
+Pakeezah :: Chalte Chalte; Inhi Logon Ne; Thade Rahiyo
+Seeta Aur Geeta :: Hawa Ke Saath Saath
+Parichay :: Musafir Hoon Yaaron; Beeti Na Bitai Raina
+Bombay to Goa (1972 film) :: Dekho Dekho Dekho Bombay to Goa
+Bobby (1973 film) :: Hum Tum Ek Kamre Mein Band Ho; Main Shayar To Nahin; Jhoot Bole Kauwa Kaate; Na Chahoon Sona Chandi
+Yaadon Ki Baaraat :: Chura Liya Hai Tumne Jo Dil Ko; Yaadon Ki Baaraat Title; Lekar Hum Deewana Dil
+Zanjeer (1973 film) :: Yari Hai Imaan Mera; Deewane Hai Deewanon Ko Na Ghar Chahiye
+Abhimaan (1973 film) :: Tere Mere Milan Ki Yeh Raina; Teri Bindiya Re; Meet Na Mila Re Man Ka
+Aa Gale Lag Jaa :: Tera Mujhse Hai Pehle Ka Naata Koi
+Namak Haraam :: Diye Jalte Hain
+Roti Kapda Aur Makaan :: Hai Hai Yeh Majboori; Main Na Bhoolunga
+Aap Ki Kasam :: Jai Jai Shiv Shankar; Zindagi Ke Safar Mein Guzar Jaate Hain
+Kora Kagaz (1974 film) :: Mera Jeevan Kora Kagaz
+Sholay :: Yeh Dosti; Mehbooba Mehbooba; Holi Ke Din; Koi Haseena Jab Rooth Jaati Hai; Jab Tak Hai Jaan
+Deewaar (1975 film) :: Keh Doon Tumhe; Koi Mar Jaye
+Aandhi :: Tere Bina Zindagi Se Koi; Tum Aa Gaye Ho Noor Aa Gaya Hai; Is Mod Se Jaate Hain
+Julie (1975 film) :: My Heart Is Beating; Dil Kya Kare
+Jai Santoshi Maa :: Main To Aarti Utaroon
+Chupke Chupke (1975 film) :: Ab Ke Sajan Sawan Mein; Sa Re Ga Ma Pa
+Khel Khel Mein (1975 film) :: Khullam Khulla Pyar Karenge; Humne Tumko Dekha
+Kabhi Kabhie :: Kabhi Kabhie Mere Dil Mein; Main Pal Do Pal Ka Shayar Hoon; Tere Chehre Se Nazar Nahin Hatti
+Chitchor :: Gori Tera Gaon Bada Pyara; Jab Deep Jale Aana
+Amar Akbar Anthony :: My Name Is Anthony Gonsalves; Parda Hai Parda; Humko Tumse Ho Gaya Hai Pyar; Shirdi Wale Sai Baba
+Hum Kisise Kum Naheen :: Bachna Ae Haseeno; Kya Hua Tera Wada; Chand Mera Dil
+Dharam Veer :: Saat Ajoobe Is Duniya Mein
+Don (1978 film) :: Khaike Paan Banaraswala; Yeh Mera Dil; Jiska Mujhe Tha Intezar
+Muqaddar Ka Sikandar :: O Saathi Re; Salaam-e-Ishq; Rote Hue Aate Hain Sab
+Trishul (1978 film) :: Gapoochi Gapoochi Gam Gam; Mohabbat Badey Kaam Ki Cheez Hai
+Satyam Shivam Sundaram :: Satyam Shivam Sundaram Title; Yashomati Maiya Se Bole Nandlala
+Ankhiyon Ke Jharokhon Se :: Ankhiyon Ke Jharokhon Se Title
+Gol Maal (1979 film) :: Aanewala Pal Jaanewala Hai; Gol Maal Hai Bhai Sab Gol Maal Hai
+Mr. Natwarlal :: Mere Paas Aao Mere Doston
+Sargam (1979 film) :: Dafliwale Dafli Baja; Koyal Boli
+Karz (1980 film) :: Om Shanti Om; Ek Haseena Thi; Dard-e-Dil Dard-e-Jigar; Paisa Yeh Paisa
+Qurbani (1980 film) :: Aap Jaisa Koi; Laila O Laila; Hum Tumhe Chahte Hain Aise
+The Burning Train :: Pal Do Pal Ka Saath Hamara
+Shaan (1980 film) :: Pyar Karne Wale Pyar Karte Hain Shaan Se; Yamma Yamma
+Dostana (1980 film) :: Bane Chahe Dushman Zamana Hamara
+Silsila (film) :: Rang Barse; Dekha Ek Khwab; Yeh Kahan Aa Gaye Hum; Neela Aasman So Gaya
+Laawaris (1981 film) :: Mere Angne Mein
+Ek Duuje Ke Liye :: Tere Mere Beech Mein; Hum Tum Dono Jab Mil Jayenge; Solah Baras Ki Bali Umar
+Naseeb (1981 film) :: John Jani Janardhan
+Kranti (1981 film) :: Zindagi Ki Na Toote Ladi; Chana Jor Garam
+Love Story (1981 film) :: Yaad Aa Rahi Hai; Dekho Maine Dekha Hai Ek Sapna
+Umrao Jaan (1981 film) :: In Aankhon Ki Masti; Dil Cheez Kya Hai; Justuju Jiski Thi
+Rocky (1981 film) :: Kya Yahi Pyar Hai; Aa Dekhen Zara
+Namak Halaal :: Pag Ghungroo Baandh Meera Nachi Thi; Raat Baaki Baat Baaki; Thoda Resham Lagta Hai
+Disco Dancer :: I Am a Disco Dancer; Jimmy Jimmy Jimmy Aaja; Yaad Aa Raha Hai
+Prem Rog :: Bhanware Ne Khilaya Phool; Main Hoon Prem Rogi; Mohabbat Hai Kya Cheez
+Satte Pe Satta :: Pyar Hamen Kis Mod Pe Le Aaya; Dilbar Mere
+Hero (1983 film) :: Tu Mera Jaanu Hai; Pyar Karne Wale Kabhi Darte Nahin
+Betaab :: Jab Hum Jawan Honge; Tumne Di Aawaz
+Coolie (1983 film) :: Mujhe Peene Ka Shauq Nahin; Accident Ho Gaya Rabba Rabba
+Masoom (1983 film) :: Lakdi Ki Kaathi; Tujhse Naraz Nahin Zindagi; Huzoor Is Kadar Bhi Na Itra Ke Chaliye
+Himmatwala (1983 film) :: Naino Mein Sapna; Taki O Taki
+Sharaabi :: Manzilein Apni Jagah Hain; Inteha Ho Gayi Intezar Ki; De De Pyar De
+Tohfa (1984 film) :: Pyar Ka Tohfa Tera
+Utsav (film) :: Mann Kyun Behka Re Behka
+Ram Teri Ganga Maili :: Sun Sahiba Sun; Husn Pahadon Ka; Ek Radha Ek Meera
+Saagar (1985 film) :: Saagar Kinare; Chehra Hai Ya Chand Khila Hai; Jaane Do Na
+Mard (1985 film) :: Mard Tangewala
+Naam (1986 film) :: Chitthi Aayi Hai
+Mr. India (1987 film) :: Hawa Hawai; Kate Nahin Kat Te; Zindagi Ki Yahi Reet Hai
+Ijaazat :: Mera Kuch Saamaan; Katra Katra
+Qayamat Se Qayamat Tak :: Papa Kehte Hain; Ae Mere Humsafar; Gazab Ka Hai Din; Akele Hain To Kya Gham Hai
+Tezaab :: Ek Do Teen; So Gaya Yeh Jahan; Kehdo Ke Tum
+Shahenshah (1988 film) :: Andheri Raaton Mein
+Maine Pyar Kiya :: Dil Deewana; Kabootar Ja Ja Ja; Aate Jaate Hanste Gaate; Mere Rang Mein Rangne Wali; Aaja Shaam Hone Aayi
+Chandni (1989 film) :: Mere Haathon Mein Nau Nau Chudiyan; Chandni O Meri Chandni; Lagi Aaj Saawan Ki
+Ram Lakhan :: My Name Is Lakhan; Bada Dukh Dina
+Tridev :: Tirchi Topiwale; Gali Gali Mein Phirta Hai
+Chaalbaaz :: Na Jaane Kahan Se Aayi Hai
+Aashiqui :: Dheere Dheere Se; Nazar Ke Saamne; Tu Meri Zindagi Hai; Ab Tere Bin Jee Lenge Hum; Bas Ek Sanam Chahiye
+Dil (1990 film) :: Mujhe Neend Na Aaye; O Priya Priya; Hum Pyar Karne Wale
+Agneepath (1990 film) :: Ali Baba Mil Gaya Chalis Choron Se
+Saajan :: Mera Dil Bhi Kitna Pagal Hai; Bahut Pyar Karte Hain; Dekha Hai Pehli Baar; Jiye To Jiye Kaise; Tu Shayar Hai
+Hum (1991 film) :: Jumma Chumma De De; Ek Doosre Se Karte Hain Pyar Hum
+Lamhe :: Megha Re Megha; Chudiyan Khanak Gayi; Kabhi Main Kahoon
+Saudagar (1991 film) :: Imli Ka Boota; Ilu Ilu
+Phool Aur Kaante :: Dheere Dheere Pyar Ko Badhana Hai; Maine Pyar Tumhi Se Kiya Hai
+Dil Hai Ki Manta Nahin :: Dil Hai Ki Manta Nahin Title; Adayein Bhi Hain
+Sadak (film) :: Hum Tere Bin Kahin Reh Nahi Paate; Jab Jab Pyar Pe Pehra Hua Hai
+Deewana (1992 film) :: Aisi Deewangi; Sochenge Tumhe Pyar; Teri Isi Ada Pe Sanam; Koi Na Koi Chahiye
+Beta (1992 film) :: Dhak Dhak Karne Laga; Koyal Si Teri Boli
+Jo Jeeta Wohi Sikandar :: Pehla Nasha; Yahan Ke Hum Sikandar; Arre Yaaron Mere Pyaaron; Naam Hai Mera Fonseca
+Bol Radha Bol :: Tu Tu Tu Tu Tara
+Khiladi (1992 film) :: Khuda Jaane Ke Main Fida Hoon; Kya Khabar Thi Jana
+Roja :: Roja Jaaneman; Dil Hai Chhota Sa; Yeh Haseen Wadiyan; Rukmini Rukmini
+Baazigar :: Yeh Kaali Kaali Aankhen; Baazigar O Baazigar; Chhupana Bhi Nahin Aata; Kitaben Bahut Si
+Darr :: Jaadu Teri Nazar; Tu Mere Saamne
+Khalnayak :: Choli Ke Peeche; Nayak Nahin Khalnayak Hoon Main; Palki Mein Hoke Sawaar
+Aankhen (1993 film) :: Angana Mein Baba; O Lal Dupatte Wali
+Hum Hain Rahi Pyar Ke :: Ghoonghat Ki Aad Se; Woh Meri Neend Mera Chain
+Rangeela (1995 film) :: Tanha Tanha; Yaai Re Yaai Re; Hai Rama; Kya Kare Kya Na Kare; Rangeela Re
+Bombay (film) :: Tu Hi Re; Kehna Hi Kya; Hamma Hamma
+Hum Aapke Hain Koun..! :: Didi Tera Devar Deewana; Pehla Pehla Pyar Hai; Wah Wah Ramji; Joote Do Paise Lo; Maye Ni Maye; Dhiktana
+1942: A Love Story :: Ek Ladki Ko Dekha; Kuch Na Kaho; Rooth Na Jaana; Pyar Hua Chupke Se
+Mohra :: Tu Cheez Badi Hai Mast Mast; Tip Tip Barsa Pani; Na Kajre Ki Dhaar
+Main Khiladi Tu Anari :: Chura Ke Dil Mera
+Krantiveer :: Love Rap
+Raja Babu :: A Aa E Ee Master Ji Ki Aa Gayi Chitthi
+Dilwale Dulhania Le Jayenge :: Tujhe Dekha To; Mehndi Laga Ke Rakhna; Ho Gaya Hai Tujhko To Pyar Sajna; Mere Khwabon Mein Jo Aaye; Ruk Ja O Dil Deewane; Zara Sa Jhoom Loon Main
+Karan Arjun :: Jaati Hoon Main; Bhangra Paa Le; Yeh Bandhan To
+Raja (1995 film) :: Nazrein Mili Dil Dhadka; Akhiyaan Milaoon Kabhi
+Barsaat (1995 film) :: Hamko Sirf Tumse Pyar Hai
+Akele Hum Akele Tum :: Raja Ko Rani Se Pyar Ho Gaya
+Raja Hindustani :: Pardesi Pardesi; Aaye Ho Meri Zindagi Mein; Kitna Pyara Tujhe Rab Ne Banaya; Poocho Zara Poocho
+Agni Sakshi (1996 film) :: O Yaara Dil Lagana
+Khamoshi: The Musical :: Aaj Main Upar; Bahon Ke Darmiyan; Yeh Dil Sun Raha Hai
+Diljale :: Ho Nahin Sakta; Mera Mulk Mera Desh
+Saajan Chale Sasural :: Tum To Dhokhebaaz Ho
+Ghatak (1996 film) :: Koi Jaye To Le Aaye
+Dil To Pagal Hai :: Dil To Pagal Hai; Bholi Si Surat; Arey Re Arey; Le Gayi Le Gayi; Koi Ladki Hai; Ek Duje Ke Vaaste
+Border (1997 film) :: Sandese Aate Hai; Toh Chalun; Hamein Jab Se Mohabbat
+Pardes (film) :: Yeh Dil Deewana; Meri Mehbooba; I Love My India; Do Dil Mil Rahe Hain
+Yes Boss (1997 film) :: Main Koi Aisa Geet Gaoon; Suniye To; Ek Din Aap Yun Humko Mil Jayenge
+Ishq (1997 film) :: Neend Churai Meri
+Virasat (1997 film) :: Payalay Chunmun
+Hero No. 1 :: Sona Kitna Sona Hai
+Judwaa :: Oonchi Hai Building; Tan Tana Tan; Chalti Hai Kya 9 Se 12
+Gupt: The Hidden Truth :: Mere Khwabon Mein Tu; Duniya Haseeno Ka Mela; Gupt Gupt
+Kuch Kuch Hota Hai :: Kuch Kuch Hota Hai; Koi Mil Gaya; Ladki Badi Anjani Hai; Saajanji Ghar Aaye; Tujhe Yaad Na Meri Aayee; Yeh Ladka Hai Deewana
+Dil Se.. :: Chaiyya Chaiyya; Jiya Jale; Satrangi Re; Ae Ajnabi; Dil Se Re
+Bade Miyan Chote Miyan (1998 film) :: Makhna; Kisi Disco Mein Jaaye
+Pyaar To Hona Hi Tha :: Ajnabi Mujhko Itna Bata; Pyaar To Hona Hi Tha Title
+Soldier (1998 film) :: Mere Dil Jigar Se; Naukar Aapka
+Satya (1998 film) :: Sapne Mein Milti Hai; Goli Maar Bheje Mein
+Pyaar Kiya To Darna Kya (1998 film) :: O O Jaane Jaana; Pyaar Kiya To Darna Kya (1998)
+Dushman (1998 film) :: Chitthi Na Koi Sandesh; Pyar Ko Ho Jaane Do
+China Gate (1998 film) :: Chamma Chamma
+Kareeb :: Chori Chori Jab Nazrein Mili
+Taal (film) :: Taal Se Taal Mila; Ishq Bina; Ramta Jogi; Kahin Aag Lage; Nahin Saamne
+Hum Dil De Chuke Sanam :: Tadap Tadap Ke; Aankhon Ki Gustakhiyan; Nimbooda; Dholi Taro; Chand Chhupa Badal Mein
+Hum Saath-Saath Hain :: Sunoji Dulhan; Maiyya Yashoda; Hum Saath Saath Hain
+Sarfarosh :: Hoshwalon Ko Khabar Kya; Jo Haal Dil Ka
+Mann (film) :: Nasha Yeh Pyar Ka Nasha; Chaha Hai Tujhko
+Biwi No.1 :: Chunari Chunari; Ishq Sona Hai
+Haseena Maan Jaayegi :: What Is Mobile Number
+Kaho Naa... Pyaar Hai :: Ek Pal Ka Jeena; Kaho Naa Pyaar Hai; Na Tum Jaano Na Hum; Chand Sitare; Dil Ne Dil Ko Pukara
+Mohabbatein :: Humko Humise Chura Lo; Aankhen Khuli; Pairon Mein Bandhan Hai; Soni Soni
+Josh (2000 film) :: Apun Bola Tu Meri Laila; Hai Mera Dil
+Dhadkan (2000 film) :: Dil Ne Ye Kaha Hai Dil Se; Tum Dil Ki Dhadkan Mein; Dulhe Ka Sehra; Aksar Is Duniya Mein
+Refugee (2000 film) :: Panchhi Nadiya Pawan Ke Jhonke
+Mission Kashmir :: Bumbro; Rind Posh Maal
+Kya Kehna :: O Sonu Tujhe Hai Kya; Pyaara Bhaiya Mera
+Fiza (film) :: Aaja Mahiya; Mehboob Mere
+Har Dil Jo Pyar Karega :: Oye Oye; Piya Piya
+Lagaan :: Radha Kaise Na Jale; Ghanan Ghanan; Mitwa; O Rey Chhori; Chale Chalo
+Dil Chahta Hai :: Koi Kahe Kehta Rahe; Dil Chahta Hai; Jaane Kyun; Tanhayee; Woh Ladki Hai Kahan
+Kabhi Khushi Kabhie Gham... :: Bole Chudiyan; Suraj Hua Maddham; Kabhi Khushi Kabhie Gham; You Are My Soniya; Say Shava Shava
+Gadar: Ek Prem Katha :: Udja Kale Kawan; Main Nikla Gaddi Leke
+Rehnaa Hai Terre Dil Mein :: Zara Zara; Sach Keh Raha Hai Deewana; Dil Ko Tumse Pyaar Hua
+Asoka (2001 film) :: San Sanana; Raat Ka Nasha
+Ajnabee (2001 film) :: Mehbooba Mehbooba (Ajnabee); Jab Se Dekha Hai Tumhe
+Mujhse Shaadi Karogi :: Lal Dupatta; Rab Kare Tujhko Bhi Pyar Ho Jaye; Jeene Ke Hain Chaar Din
+Devdas (2002 Hindi film) :: Dola Re Dola; Silsila Ye Chahat Ka; Maar Dala; Bairi Piya; Hamesha Tumko Chaha
+Saathiya (film) :: Saathiya; O Humdum Suniyo Re; Chhalka Chhalka Re
+Raaz (2002 film) :: Aapke Pyaar Mein; Main Agar Saamne; Jo Bhi Kasmein
+Humraaz :: Sanam Mere Humraaz; Tune Zindagi Mein
+Aankhen (2002 film) :: Gustakh Dil Tere Liye
+The Legend of Bhagat Singh :: Mera Rang De Basanti; Pagdi Sambhal Jatta
+Jism (2003 film) :: Jaadu Hai Nasha Hai; Awarapan Banjarapan; Chalo Tumko Lekar Chalein
+Koi... Mil Gaya :: Koi Mil Gaya; It's Magic; Idhar Chala Main Udhar Chala; Haila Haila
+Kal Ho Naa Ho :: Kal Ho Naa Ho; It's the Time to Disco; Maahi Ve; Pretty Woman; Kuch To Hua Hai
+Munna Bhai M.B.B.S. :: Dekh Le; Chann Chann
+Chalte Chalte (2003 film) :: Tauba Tumhare Ishare; Suno Na Suno Na; Chalte Chalte
+Tere Naam :: Tere Naam; Odhni; Lagan Lagi
+Baghban (2003 film) :: Holi Khele Raghuveera; Main Yahan Tu Wahan
+Main Hoon Na :: Tumse Milke Dil Ka Jo Haal; Chale Jaise Hawaein; Main Hoon Na; Gori Gori
+Veer-Zaara :: Main Yahaan Hoon; Tere Liye; Do Pal; Aisa Des Hai Mera; Lodi
+Dhoom :: Dhoom Machale; Shikdum; Dilbara
+Hum Tum (2004 film) :: Hum Tum; Ladki Kyon; Saanson Ko Saanson Mein
+Murder (2004 film) :: Bheege Hont Tere; Kaho Na Kaho; Dil Ko Haar Do
+Swades :: Yeh Jo Des Hai Tera; Yun Hi Chala Chal; Saawariya; Pal Pal Hai Bhaari
+Aitraaz :: Gela Gela Gela; I Want to Make Love to You
+Bunty Aur Babli :: Kajra Re; Dhadak Dhadak; Chup Chup Ke; Nach Baliye
+Parineeta (2005 film) :: Piyu Bole; Kaisi Paheli; Soona Man Ka Aangan
+Rang De Basanti :: Rang De Basanti; Masti Ki Paathshaala; Khalbali; Luka Chuppi; Roobaroo; Tu Bin Bataye
+No Entry (film) :: Ishq Di Galli Vich No Entry; Dil Paagal Hai
+Salaam Namaste :: My Dil Goes Mmmm; Salaam Namaste
+Aashiq Banaya Aapne :: Aashiq Banaya Aapne
+Garam Masala (2005 film) :: Dil Samundar; Kiss Me Baby
+Kyaa Kool Hai Hum :: Kyaa Kool Hai Hum Title
+Gangster (2006 film) :: Ya Ali; Lamha Lamha; Bheegi Bheegi; Mujhe Mat Roko
+Fanaa (film) :: Chand Sifarish; Mere Haath Mein; Chanda Chamke; Dekho Na
+Lage Raho Munna Bhai :: Pal Pal Har Pal; Samjho Ho Hi Gaya; Aane Chaar Aane
+Krrish :: Koi Tumsa Nahin; Dil Na Liya; Pyaar Ki Ek Kahani; Chori Chori Chupke Chupke
+Dhoom 2 :: Crazy Kiya Re; Dhoom Again; Touch Me; My Name Is Ali
+Don (2006 Hindi film) :: Yeh Mera Dil (Don 2006); Main Hoon Don; Aaj Ki Raat
+Omkara (2006 film) :: Beedi; Namak; Omkara Title
+Kabhi Alvida Naa Kehna :: Mitwa (KANK); Where's the Party Tonight; Kabhi Alvida Naa Kehna; Tumhi Dekho Naa
+Corporate (2006 film) :: O Sikander
+Woh Lamhe... :: Kya Mujhe Pyar Hai; Tu Jo Nahin
+Aksar :: Jhalak Dikhlaja
+Jab We Met :: Mauja Hi Mauja; Tum Se Hi; Yeh Ishq Hai; Nagada Nagada; Aaoge Jab Tum
+Om Shanti Om :: Dard-e-Disco; Deewangi Deewangi; Main Agar Kahoon; Ajab Si; Aankhon Mein Teri; Dhoom Taana
+Chak De! India :: Chak De! India; Maula Mere Le Le Meri Jaan; Badal Pe Paon Hai
+Taare Zameen Par :: Maa; Taare Zameen Par; Bum Bum Bole
+Guru (2007 film) :: Tere Bina; Barso Re; Ek Lo Ek Muft; Mayya Mayya
+Namastey London :: Main Jahaan Rahoon; Rafta Rafta; Viah Nahin Karauna
+Partner (2007 film) :: Do You Wanna Partner; Soni De Nakhre
+Saawariya :: Jab Se Tere Naina; Saawariya; Thode Badmash
+Heyy Babyy :: Heyy Babyy; Mast Kalandar; Jaane Bhi De
+Welcome (2007 film) :: Uncha Lamba Kad; Insha Allah
+Bhool Bhulaiyaa :: Ami Je Tomar; Hare Ram Hare Ram; Labon Ko; Bhool Bhulaiyaa
+Life in a... Metro :: In Dino; Alvida; Baatein Kuch Ankahee Si
+Cash (2007 film) :: Mind Blowing Mahiya
+Jodhaa Akbar :: Khwaja Mere Khwaja; Jashn-e-Bahara; Azeem-O-Shaan Shahenshah; In Lamhon Ke Daaman Mein
+Jaane Tu... Ya Jaane Na :: Pappu Can't Dance; Kabhi Kabhi Aditi; Jaane Tu Mera Kya Hai; Nazrein Milaana
+Rock On!! :: Sinbad the Sailor; Socha Hai; Tum Ho Toh; Pichle Saat Dinon Mein
+Ghajini (2008 film) :: Guzaarish; Behka; Aye Bachchu; Kaise Mujhe Tum Mil Gayi
+Rab Ne Bana Di Jodi :: Haule Haule; Tujh Mein Rab Dikhta Hai; Dance Pe Chance; Phir Milenge Chalte Chalte
+Dostana (2008 film) :: Desi Girl; Shut Up and Bounce; Kuch Kum; Maa Da Laadla
+Race (2008 film) :: Pehli Nazar Mein; Zara Zara Touch Me; Khwab Dekhe
+Singh Is Kinng :: Singh Is Kinng; Teri Ore; Jee Karda; Bhootni Ke
+Bachna Ae Haseeno :: Khuda Jaane; Bachna Ae Haseeno; Lucky Boy; Aahista Aahista
+Jannat (film) :: Zara Sa; Judaai; Haan Tu Hain
+Fashion (2008 film) :: Fashion Ka Hai Yeh Jalwa; Mar Jawaan
+Slumdog Millionaire :: Jai Ho; Ringa Ringa
+3 Idiots :: All Izz Well; Give Me Some Sunshine; Zoobi Doobi; Behti Hawa Sa Tha Woh; Jaane Nahin Denge Tujhe
+Love Aaj Kal :: Twist; Yeh Dooriyan; Chor Bazari; Ajj Din Chadheya; Main Kya Hoon
+Wake Up Sid :: Iktara; Wake Up Sid; Aaj Kal Zindagi
+Dev.D :: Emotional Atyachar; Pardesi; Nayan Tarse
+Kambakkht Ishq :: Bebo; Om Mangalam
+Ajab Prem Ki Ghazab Kahani :: Tu Jaane Na; Tera Hone Laga Hoon; Prem Ki Naiyya; Aa Jaao Meri Tamanna
+Wanted (2009 film) :: Le Le Mazaa Le; Jalwa; Love Me Love Me; Dil Leke
+Delhi-6 :: Masakali; Rehna Tu; Genda Phool; Dil Gira Dafatan
+Kaminey :: Dhan Te Nan; Pehli Baar Mohabbat; Raat Ke Dhai Baje
+Dabangg :: Munni Badnaam Hui; Tere Mast Mast Do Nain; Chori Kiya Re Jiya; Hud Hud Dabangg
+Tees Maar Khan :: Sheila Ki Jawani; Wallah Re Wallah
+My Name Is Khan :: Sajda; Noor-e-Khuda; Tere Naina
+Once Upon a Time in Mumbaai :: Pee Loon; Tum Jo Aaye
+Band Baaja Baaraat :: Ainvayi Ainvayi; Tarkeebein; Dum Dum
+Golmaal 3 :: Apna Har Din; Golmaal Title
+Aisha (2010 film) :: Gal Mitthi Mitthi Bol; Suno Aisha
+Anjaana Anjaani :: Tujhe Bhula Diya; Anjaana Anjaani Ki Kahani; Hairat
+Raajneeti :: Mora Piya; Ishq Barse
+I Hate Luv Storys :: Bin Tere; Jab Mila Tu; Sadka Kiya
+Housefull (2010 film) :: Papa Jag Jayega; Oh Girl You're Mine
+Zindagi Na Milegi Dobara :: Senorita; Dil Dhadakne Do; Khaabon Ke Parinday; Ik Junoon; Der Lagi Lekin
+Rockstar (2011 film) :: Kun Faya Kun; Nadaan Parindey; Sadda Haq; Tum Ho; Phir Se Ud Chala; Jo Bhi Main
+Ra.One :: Chammak Challo; Criminal; Dildaara
+Bodyguard (2011 Hindi film) :: Teri Meri; I Love You; Desi Beat
+Delhi Belly (film) :: Bhaag D.K. Bose; Switty Tera Pyaar Chaida
+Ready (2011 film) :: Dhinka Chika; Character Dheela; Humko Pyaar Hua
+Mere Brother Ki Dulhan :: Madhubala; Dhunki; Choomantar
+Mausam (2011 film) :: Rabba Main Toh Mar Gaya Oye; Aag Lagi
+Ladies vs Ricky Bahl :: Aahatein
+Murder 2 :: Haal-E-Dil; Aa Zara; Phir Mohabbat
+Singham :: Saathiyaa; Singham Title
+Agneepath (2012 film) :: Chikni Chameli; Gun Gun Guna; Abhi Mujh Mein Kahin; Deva Shree Ganesha; O Saiyyan
+Cocktail (2012 film) :: Tumhi Ho Bandhu; Tera Naam Japdi Phiran; Daaru Desi; Jugni
+Barfi! :: Ala Barfi; Main Kya Karoon; Phir Le Aaya Dil; Aashiyan
+Ek Tha Tiger :: Mashallah; Laapata; Saiyaara (Ek Tha Tiger)
+Jab Tak Hai Jaan :: Saans; Challa; Ishq Shava; Heer
+Rowdy Rathore :: Chinta Ta Ta Chita Chita; Dhadang Dhang
+Gangs of Wasseypur – Part 1 :: Keh Ke Lunga; Womaniya; Jiya Ho Bihar Ke Lala
+Student of the Year :: Radha; The Disco Song; Ishq Wala Love; Kukkad
+Dabangg 2 :: Fevicol Se; Dagabaaz Re
+Vicky Donor :: Pani Da Rang; Rokka
+Aashiqui 2 :: Tum Hi Ho; Sunn Raha Hai; Chahun Main Ya Naa; Bhula Dena; Meri Aashiqui; Milne Hai Mujhse Aayi
+Yeh Jawaani Hai Deewani :: Badtameez Dil; Balam Pichkari; Kabira; Ilahi; Subhanallah; Dilliwaali Girlfriend
+Chennai Express :: Lungi Dance; Titli; Kashmir Main Tu Kanyakumari; One Two Three Four
+Raanjhanaa :: Tum Tak; Banarasiya; Raanjhanaa Hua Main Tera
+Goliyon Ki Raasleela Ram-Leela :: Nagada Sang Dhol; Ang Laga De; Tattad Tattad; Ishqyaun Dhishqyaun; Lahu Munh Lag Gaya
+Bhaag Milkha Bhaag :: Zinda; Slow Motion Angreza; Maston Ka Jhund
+Krrish 3 :: Raghupati Raghav; Dil Tu Hi Bataa
+Dhoom 3 :: Kamli; Malang; Dhoom Machale Dhoom
+Ek Villain :: Galliyan; Banjaara; Zaroorat; Awari
+Queen (2014 film) :: London Thumakda; Hungama Ho Gaya; O Gujariya
+2 States (2014 film) :: Locha-e-Ulfat; Mast Magan; Offo; Chandaniya
+Happy New Year (2014 film) :: India Waale; Manwa Laage; Lovely
+Humpty Sharma Ki Dulhania :: Main Tenu Samjhawan Ki; Saturday Saturday
+Kick (2014 film) :: Jumme Ki Raat; Hangover; Tu Hi Tu
+Yaariyan (2014 film) :: Sunny Sunny; Allah Waariyan; Baarish
+PK (film) :: Love Is a Waste of Time; Chaar Kadam; Tharki Chokro
+Bajrangi Bhaijaan :: Bhar Do Jholi Meri; Selfie Le Le Re; Tu Jo Mila; Aaj Ki Party; Tu Chahiye
+Bajirao Mastani :: Deewani Mastani; Malhari; Pinga; Aayat; Albela Sajan
+Dilwale (2015 film) :: Gerua; Janam Janam; Manma Emotion Jaage; Tukur Tukur
+Tamasha (2015 film) :: Agar Tum Saath Ho; Matargashti; Heer To Badi Sad Hai
+Prem Ratan Dhan Payo :: Prem Ratan Dhan Payo; Jalte Diye
+ABCD 2 :: Sun Saathiya; Bezubaan Phir Se
+Hamari Adhuri Kahani :: Hamari Adhuri Kahani
+Roy (film) :: Sooraj Dooba Hain; Tu Hai Ki Nahi; Chittiyaan Kalaiyaan
+Badlapur (film) :: Jee Karda; Jeena Jeena
+Dil Dhadakne Do :: Gallan Goodiyaan; Pehli Baar
+Ae Dil Hai Mushkil :: Channa Mereya; Bulleya; Ae Dil Hai Mushkil; The Breakup Song; Cutiepie
+Dangal (film) :: Dangal; Haanikaarak Bapu; Dhaakad; Gilehriyaan
+Sultan (2016 film) :: Baby Ko Bass Pasand Hai; Jag Ghoomeya; Sultan; 440 Volt
+Kapoor & Sons :: Kar Gayi Chull; Bolna; Buddhu Sa Mann
+Baar Baar Dekho :: Kala Chashma; Sau Aasmaan
+M.S. Dhoni: The Untold Story :: Kaun Tujhe; Besabriyaan; Jab Tak; Phir Kabhi
+Befikre :: Nashe Si Chadh Gayi; Labon Ka Karobaar; Ude Dil Befikre
+Udta Punjab :: Ikk Kudi; Chitta Ve; Da Da Dasse
+Sanam Re :: Sanam Re; Gazab Ka Hai Yeh Din
+Housefull 3 :: Taang Uthake; Malamaal
+Badrinath Ki Dulhania :: Badri Ki Dulhania; Tamma Tamma Again; Roke Na Ruke Naina
+Jab Harry Met Sejal :: Radha (Jab Harry Met Sejal); Hawayein; Safar; Beech Beech Mein
+Tiger Zinda Hai :: Swag Se Swagat; Dil Diyan Gallan
+Judwaa 2 :: Chalti Hai Kya 9 Se 12 (Judwaa 2); Oonchi Hai Building 2.0
+Golmaal Again :: Golmaal Again; Maine Tujhko Dekha
+Raees (film) :: Laila Main Laila; Zaalima; Udi Udi Jaye
+Half Girlfriend (film) :: Baarish (Half Girlfriend); Phir Bhi Tumko Chaahunga; Thodi Der
+Bareilly Ki Barfi :: Twist Kamariya; Nazm Nazm
+Toilet: Ek Prem Katha :: Hans Mat Pagli; Bakheda
+Tubelight (2017 film) :: Radio; Naach Meri Jaan
+Padmaavat :: Ghoomar; Khalibali; Binte Dil; Ek Dil Ek Jaan; Nainowale Ne
+Sonu Ke Titu Ki Sweety :: Dil Chori; Bom Diggy Diggy; Tera Yaar Hoon Main
+Veere Di Wedding :: Tareefan; Bhangra Ta Sajda
+Sanju :: Kar Har Maidaan Fateh; Main Badhiya Tu Bhi Badhiya; Ruby Ruby
+Simmba :: Aankh Marey; Tere Bin
+Kedarnath (film) :: Namo Namo; Qaafirana; Sweetheart
+Raazi :: Ae Watan; Dilbaro
+Stree (2018 film) :: Kamariya; Milegi Milegi; Aao Kabhi Haveli Pe
+Satyameva Jayate (2018 film) :: Dilbar; Paniyon Sa
+Badhaai Ho :: Morni Banke; Sajan Bade Senti
+Dhadak :: Dhadak; Zingaat; Pehli Baar (Dhadak)
+Gully Boy :: Apna Time Aayega; Mere Gully Mein; Doori; Azadi; Train Song
+Kabir Singh :: Bekhayali; Tujhe Kitna Chahne Lage; Kaise Hua; Mere Sohneya; Pehla Pyaar
+Kalank (film) :: Ghar More Pardesiya; First Class; Kalank Title; Tabaah Ho Gaye
+War (2019 film) :: Ghungroo; Jai Jai Shivshankar
+Uri: The Surgical Strike :: Behka (Uri); Jagga Jiteya
+Housefull 4 :: Bala; Ek Chumma
+Luka Chuppi :: Coca Cola Tu; Poster Lagwa Do; Duniyaa
+Dream Girl (2019 film) :: Dil Ka Telephone; Radhe Radhe
+Bharat (film) :: Slow Motion; Chashni
+Love Aaj Kal (2020 film) :: Shayad; Haan Main Galat
+Street Dancer 3D :: Garmi; Muqabla
+Tanhaji :: Shankara Re Shankara; Ghamand Kar
+Shershaah :: Raataan Lambiyan; Ranjha; Mann Bharryaa 2.0; Kabhii Tumhhe
+Atrangi Re :: Chaka Chak; Tere Rang
+Sooryavanshi :: Tip Tip Barsa Paani (Sooryavanshi); Aila Re Aillaa; Mere Yaaraa
+Gangubai Kathiawadi :: Dholida; Meri Jaan; Jab Saiyaan
+Brahmāstra: Part One – Shiva :: Kesariya; Deva Deva; Dance Ka Bhoot
+Bhool Bhulaiyaa 2 :: Bhool Bhulaiyaa 2 Title; Mere Dholna 3.0
+Jugjugg Jeeyo :: Nach Punjaban; The Punjaabban Song; Rangisari
+Pathaan (film) :: Jhoome Jo Pathaan; Besharam Rang
+Jawan (film) :: Chaleya; Zinda Banda; Not Ramaiya Vastavaiya
+Rocky Aur Rani Kii Prem Kahaani :: Tum Kya Mile; What Jhumka?; Dhindhora Baje Re
+Animal (2023 film) :: Arjan Vailly; Satranga; Pehle Bhi Main; Hua Main; Papa Meri Jaan
+Zara Hatke Zara Bachke :: Tere Vaaste; Phir Aur Kya Chahiye
+Tu Jhoothi Main Makkaar :: Tere Pyaar Mein; Show Me the Thumka; O Bedardeya
+Dunki (film) :: Lutt Putt Gaya; O Maahi
+12th Fail :: Bolo Na; Restart
+Stree 2 :: Aaj Ki Raat; Aayi Nai; Khoobsurat
+Bad Newz :: Tauba Tauba; Jaanam
+Fighter (2024 film) :: Sher Khul Gaye; Ishq Jaisa Kuch
+Crew (film) :: Choli Ke Peeche (Crew); Naina
+Teri Baaton Mein Aisa Uljha Jiya :: Akhiyaan Gulaab; Teri Baaton Mein Aisa Uljha Jiya
+Bhool Bhulaiyaa 3 :: Ami Je Tomar 3.0; Hukus Bukus
+Laapataa Ladies :: Sajni
+Chandu Champion :: Satyanaas; Tu Hai Champion
+Saiyaara :: Saiyaara; Barbaad; Dhun; Humsafar
+Sanam Teri Kasam (2016 film) :: Sanam Teri Kasam; Tera Chehra; Kheech Meri Photo
+
+@1981 Disco Deewane :: Nazia Hassan
+@1988 Mile Sur Mera Tumhara :: Doordarshan
+@1995 Made in India :: Alisha Chinai
+@1995 Bolo Ta Ra Ra :: Daler Mehndi
+@1997 Maa Tujhe Salaam :: A. R. Rahman
+@1998 Tunak Tunak Tun :: Daler Mehndi
+@1999 Yaad Piya Ki Aane Lagi :: Falguni Pathak
+@1999 Maine Payal Hai Chhankai :: Falguni Pathak
+@1999 Deewana Tera :: Sonu Nigam
+@2003 Kya Soorat Hai :: Bombay Vikings
+@2007 Pal :: KK
+@2011 Kolaveri Di :: Dhanush
+@2017 High Rated Gabru :: Guru Randhawa
+@2017 Lahore :: Guru Randhawa
+@2019 Filhall :: B Praak
+@2020 Genda Phool (Badshah) :: Badshah
+@2022 Kahani Suno 2.0 :: Kaifi Khalil

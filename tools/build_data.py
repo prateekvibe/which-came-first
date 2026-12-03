@@ -239,6 +239,66 @@ def row(o):
         r.pop()
     return r
 
+def bollywood_song_rows():
+    """Songs from tools/bollywood_songs.txt. Year = the film's release year on Wikidata; fame = the film's sitelinks."""
+    import curated_more
+    films, solo = [], []
+    for line in (Path(__file__).parent / "bollywood_songs.txt").read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("@"):
+            y, rest = line[1:].split(" ", 1)
+            t, singer = [x.strip() for x in rest.split("::")]
+            solo.append((t, int(y), singer))
+        else:
+            f, songs = [x.strip() for x in line.split("::")]
+            films.append((f, [x.strip() for x in songs.split(";") if x.strip()]))
+    titles = sorted({f for f, _ in films})
+    info = {}
+    for i in range(0, len(titles), 60):
+        vals = " ".join(json.dumps(t) + "@en" for t in titles[i:i + 60])
+        for r in sparql(f"""SELECT ?title ?date ?links WHERE {{ VALUES ?title {{ {vals} }}
+            ?art schema:name ?title; schema:isPartOf <https://en.wikipedia.org/>; schema:about ?item.
+            ?item wdt:P577 ?date; wikibase:sitelinks ?links }}"""):
+            y = int(r["date"][:5].lstrip("+")) if r["date"][0] in "+-" else int(r["date"][:4])
+            old = info.get(r["title"])
+            info[r["title"]] = (min(y, old[0]) if old else y, int(r["links"]))
+    for f in [f for f in titles if f not in info]:
+        m = re.search(r"\((\d{4})", f)
+        yr = f"FILTER(YEAR(?date) >= {int(m.group(1)) - 1} && YEAR(?date) <= {int(m.group(1)) + 1})" if m else ""
+        res = sparql(f"""SELECT ?date ?links WHERE {{ ?item rdfs:label {json.dumps(clean_title(f))}@en;
+            wdt:P31/wdt:P279* wd:Q11424; wdt:P495 wd:Q668; wdt:P577 ?date; wikibase:sitelinks ?links. {yr} }}""")
+        if res:
+            best = max(res, key=lambda r: int(r["links"]))
+            y = min(int(r["date"][:4]) for r in res if r["links"] == best["links"])
+            info[f] = (y, int(best["links"]))
+    # Not on Wikidata by name, or matched to a same-named film from another year.
+    info.update({"Bad Newz": (2024, 10), "Chandu Champion": (2024, 10), "Dil Hai Ki Manta Nahin": (1991, 12),
+                 "Kabhi Khushi Kabhie Gham...": (2001, 40), "Amar Prem": (1972, 14), "Chaalbaaz": (1989, 10)})
+    missing = [f for f in titles if f not in info]
+    if missing:
+        print("  films not found on Wikidata:", missing)
+    rows, seen = [], set()
+    for f, songs in films:
+        if f not in info:
+            continue
+        y, links = info[f]
+        name = clean_title(f)
+        for k, s in enumerate(songs):
+            t = s if s.lower() not in seen else f"{s} ({name})"
+            seen.add(t.lower())
+            rows.append([t, y, f, name, round(links * (1 - 0.1 * min(k, 5)), 1)])
+    for t, y, singer in solo:
+        if t.lower() not in seen:
+            seen.add(t.lower()); rows.append([t, y, 0, singer, 12])
+    for t, y, w, sub in curated_more.BOLLYWOOD_SONGS:
+        if t.lower() not in seen:
+            seen.add(t.lower()); rows.append([t, y, w, sub, 12])
+    print(f"  bollywood songs: {len(rows)} from {len(info)} films")
+    (Path(__file__).parent / ".cache" / "bsongs_films.json").write_text(json.dumps(info, indent=0))
+    return rows
+
 def main():
     only = set(sys.argv[1:])
     topics = []
@@ -249,6 +309,8 @@ def main():
         items = build(cat)
         rows = [row(o) for o in items]
         rows += with_images(curated.EXTRA.get(cat["id"], []))
+        if cat["id"] == "bsongs":
+            rows += bollywood_song_rows()
         meta = {k: cat[k] for k in ("id", "name", "emoji", "tagline", "question", "verb", "kind", "scale")}
         meta["items"] = rows
         topics.append(meta)

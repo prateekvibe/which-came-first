@@ -398,3 +398,12 @@ _add("world", _m.WORLD_MORE)
 # Bollywood songs are built in build_data.bollywood_song_rows()
 _add("landmarks", _m.LANDMARKS_MORE, 160)
 _add("tv", _m.INDIAN_TV_MORE, 120)
+
+# ---- Version 6 additions (tools/curated_v6.py) ----
+import curated_v6 as _v6
+EXTRA["tech"] = [r for r in EXTRA["tech"] if r[0] not in _v6.TECH_DROP]
+_add("india", _v6.INDIA)
+_add("world", _v6.WORLD)
+_add("science", _v6.SCIENCE, 120)
+_add("tech", _v6.TECH, 120)
+_add("books", _v6.BOOKS, 60)

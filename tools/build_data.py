@@ -15,6 +15,7 @@ from collections import defaultdict
 from pathlib import Path
 from wd import sparql
 import curated
+import curated_v6
 
 OUT = Path(__file__).resolve().parent.parent / "data.js"
 EN = "?art schema:about ?item; schema:isPartOf <https://en.wikipedia.org/>; schema:name ?title."
@@ -56,6 +57,10 @@ BAD_ORGS = ("Q3918", "Q476028", "Q847017", "Q902104", "Q875538", "Q15343039", "Q
 NOT_SPORT = ("Q36180", "Q169470", "Q4964182", "Q82955", "Q170790", "Q593644", "Q1622272", "Q42973", "Q901", "Q6625963", "Q1930187", "Q49757")
 INDIAN_LANGS = {"Q5885": "Tamil", "Q8097": "Telugu", "Q36236": "Malayalam", "Q33673": "Kannada"}
 
+NO_EUROVISION = "FILTER NOT EXISTS { ?item wdt:P1344 ?ev. ?ev wdt:P31 wd:Q110288240 }"
+LANDMARK_TYPES = ["Q4989906", "Q41176", "Q12518", "Q12280", "Q2977", "Q16560", "Q23413", "Q44539", "Q32815", "Q11303",
+                  "Q57821", "Q57831", "Q842402", "Q160742", "Q483110", "Q1370598", "Q24398318", "Q16970", "Q179700",
+                  "Q4022", "Q33506", "Q44613"]
 # id, name, emoji, tagline, question, verb, kind, scale, queries, cap, date precision ("year" | "day")
 CATEGORIES = [
     dict(id="bollywood", name="Bollywood", emoji="🎬", tagline="Mughal-e-Azam se Pathaan tak",
@@ -83,8 +88,8 @@ CATEGORIES = [
          question="Who was born first?", verb="Born", kind="person", scale=1.2, cap=600, precision="day",
          queries=[people(f"?item wdt:P106 ?occ. VALUES ?occ {{ {V('Q937857','Q10833314','Q3665646','Q11513337','Q10841764','Q11338576','Q13141064','Q10873124','Q15306067','Q13381863','Q11774891','Q2066131')} }}", 50, NOT_SPORT)], min_year=1850),
     dict(id="songs", name="Hit Songs", emoji="🎵", tagline="Which track dropped first?",
-         question="Which song came out first?", verb="Released", kind="thing", scale=1, cap=700,
-         queries=[things(["Q134556", "Q7366"], "P577", 22, sub=SUB_LABEL("P175")),
+         question="Which song came out first?", verb="Released", kind="thing", scale=1, cap=900,
+         queries=[things(["Q134556", "Q7366"], "P577", 15, sub=SUB_LABEL("P175"), extra=NO_EUROVISION),
                   things(["Q134556", "Q7366"], "P577", 3, extra="?item wdt:P495 wd:Q668.", sub=SUB_LABEL("P175"))], min_year=1920, no_year_titles=True),
     dict(id="tv", name="TV Shows", emoji="📺", tagline="From Hum Log to Stranger Things",
          question="Which show premiered first?", verb="Premiered", kind="film", scale=1, cap=800,
@@ -94,14 +99,14 @@ CATEGORIES = [
          question="Which game came out first?", verb="Released", kind="film", scale=1, cap=600,
          queries=[things(["Q7889"], "P577", 30)], no_year_titles=True),
     dict(id="books", name="Books", emoji="📚", tagline="Classics, bestsellers, epics",
-         question="Which book came out first?", verb="Published", kind="film", scale=3, cap=600,
-         queries=[things(["Q7725634", "Q8261", "Q571", "Q47461344"], "P577", 40, extra="?item wdt:P50 ?author.", sub=SUB_LABEL("P50"))], min_year=1450, no_year_titles=True,
+         question="Which book came out first?", verb="Published", kind="film", scale=3, cap=900,
+         queries=[things(["Q7725634", "Q8261", "Q571", "Q47461344"], "P577", 40, extra="?item wdt:P50 ?author.", sub=SUB_LABEL("P50")),
+                  things(["Q8261"], "P577", 28, extra="?item wdt:P50 ?author.", sub=SUB_LABEL("P50"))], min_year=1450, no_year_titles=True,
          drop_re=r"Convention|Declaration|Charter|Treaty|Covenant|Constitution|Book of Mormon"),
     dict(id="landmarks", name="Landmarks", emoji="🏛️", tagline="Which was built first?",
-         question="Which was built first?", verb="Built", kind="thing", scale=6, cap=600,
-         queries=[things(["Q4989906", "Q41176", "Q12518", "Q12280", "Q2977", "Q16560", "Q23413", "Q44539",
-                          "Q32815", "Q11303", "Q57821", "Q57831", "Q842402", "Q160742", "Q483110", "Q1370598",
-                          "Q24398318", "Q16970", "Q179700", "Q4022", "Q33506"], "P571", 40)], min_year=-3000, no_year_titles=True),
+         question="Which was built first?", verb="Built", kind="thing", scale=6, cap=900,
+         queries=[things(LANDMARK_TYPES[i:i + 4], "P571", 40) for i in range(0, len(LANDMARK_TYPES), 4)] +
+                 [things(LANDMARK_TYPES[i:i + 6], "P571", 15, extra="?item wdt:P17 wd:Q668.", exclude_types=("Q33506",)) for i in range(0, len(LANDMARK_TYPES), 6)], min_year=-3000, no_year_titles=True),
     dict(id="india", name="Indian History", emoji="🇮🇳", tagline="Plassey to Chandrayaan",
          question="Which happened first?", verb="Happened", kind="thing", scale=4, cap=0, queries=[]),
     dict(id="world", name="World History", emoji="🌍", tagline="Pyramids to the Moon landing",
@@ -114,12 +119,12 @@ CATEGORIES = [
             VALUES ?ex {{ wd:Q638550 wd:Q1376004 }} ?item wdt:P414 ?ex; wdt:P571 ?date; wikibase:sitelinks ?links.
             FILTER(?links >= 8) OPTIONAL {{ ?item wdt:P18 ?img }} {EN} }}"""], min_year=1600, no_year_titles=True),
     dict(id="science", name="Science & Space", emoji="🔭", tagline="Relativity vs the Higgs boson",
-         question="Which came first?", verb="Discovered / launched", kind="thing", scale=5, cap=500,
-         queries=[things(["Q11344"], "P575", 1),
+         question="Which came first?", verb="Discovered / launched", kind="thing", scale=5, cap=700,
+         drop=tuple(curated_v6.SCIENCE_DROP), queries=[things(["Q11344"], "P575", 1),
                   things(["Q26529", "Q40218", "Q752783", "Q5916"], "P619", 45)], min_year=1500, no_year_titles=True),
     dict(id="tech", name="Inventions & Tech", emoji="💡", tagline="Printing press to ChatGPT",
-         question="Which came first?", verb="Came out", kind="thing", scale=3, cap=500,
-         queries=[things(["Q8076", "Q19723451", "Q620615", "Q6368", "Q3220391", "Q9135", "Q1371849"], "P577", 35),
+         question="Which came first?", verb="Came out", kind="thing", scale=3, cap=700,
+         drop=tuple(curated_v6.TECH_DROP), queries=[things(["Q8076", "Q19723451", "Q620615", "Q6368", "Q3220391", "Q9135", "Q1371849"], "P577", 35),
                   things(["Q620615", "Q6368", "Q3220391", "Q9135"], "P571", 35)], min_year=1400, no_year_titles=True),
     dict(id="bsongs", name="Bollywood Songs", emoji="🎶", tagline="Lag Ja Gale to Kesariya",
          question="Which song came out first?", verb="Released", kind="film", scale=1.5, cap=0, queries=[]),

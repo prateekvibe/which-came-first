@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+"""
+Builds ../data.js for "Which Came First?" from Wikidata.
+
+    python3 tools/build_data.py
+
+Each category is a SPARQL query returning: item, title (English Wikipedia article),
+date, links (number of Wikipedia language editions = popularity) and optionally
+img (Commons file) and sub (a small caption). Items are de-duplicated, ranked by
+popularity and capped. Hand-curated lists (science milestones, inventions) are
+merged in from curated.py.
+"""
+import hashlib, json, re, sys, urllib.parse
+from collections import defaultdict
+from pathlib import Path
+from wd import sparql
+import curated
+
+OUT = Path(__file__).resolve().parent.parent / "data.js"
+EN = "?art schema:about ?item; schema:isPartOf <https://en.wikipedia.org/>; schema:name ?title."
+
+def V(*qids):
+    return " ".join("wd:" + q for q in qids)
+
+def film(where, min_links, extra=""):
+    return f"""SELECT ?item ?title ?date ?links ?sub WHERE {{
+      ?item wdt:P31 wd:Q11424; {where}; wdt:P577 ?date; wikibase:sitelinks ?links.
+      FILTER(?links >= {min_links}) {extra}
+      {EN} }}"""
+
+def people(where, min_links, exclude=()):
+    nx = f"FILTER NOT EXISTS {{ ?item wdt:P106 ?x. VALUES ?x {{ {V(*exclude)} }} }}" if exclude else ""
+    return f"""SELECT ?item ?title ?date ?links ?img WHERE {{
+      ?item wikibase:sitelinks ?links. hint:Prior hint:rangeSafe true. FILTER(?links >= {min_links})
+      ?item wdt:P31 wd:Q5. {where} {nx}
+      ?item p:P569/psv:P569 [wikibase:timeValue ?date; wikibase:timePrecision 11].
+      OPTIONAL {{ ?item wdt:P18 ?img }}
+      {EN} }}"""
+
+def things(types, date_prop, min_links, extra="", sub="", exclude_types=()):
+    if exclude_types:
+        extra += f" FILTER NOT EXISTS {{ ?item wdt:P31 ?xt. VALUES ?xt {{ {V(*exclude_types)} }} }}"
+    if min_links >= 25:  # popularity-first scan via the sitelinks range index (much faster)
+        head = f"""?item wikibase:sitelinks ?links. hint:Prior hint:rangeSafe true. FILTER(?links >= {min_links})
+      VALUES ?type {{ {V(*types)} }} ?item wdt:P31 ?type; wdt:{date_prop} ?date."""
+    else:
+        head = f"""VALUES ?type {{ {V(*types)} }}
+      ?item wdt:P31 ?type; wdt:{date_prop} ?date; wikibase:sitelinks ?links. FILTER(?links >= {min_links})"""
+    return f"""SELECT ?item ?title ?date ?links ?img ?sub WHERE {{
+      {head} {extra}
+      OPTIONAL {{ ?item wdt:P18 ?img }} {sub}
+      {EN} }}"""
+
+SUB_LABEL = lambda prop: f"""OPTIONAL {{ ?item wdt:{prop} ?s. ?s rdfs:label ?sub. FILTER(LANG(?sub) = "en") }}"""
+BAD_ORGS = ("Q3918", "Q476028", "Q847017", "Q902104", "Q875538", "Q15343039", "Q103229495")
+NOT_SPORT = ("Q36180", "Q169470", "Q4964182", "Q82955", "Q170790", "Q593644", "Q1622272", "Q42973", "Q901", "Q6625963", "Q1930187", "Q49757")
+INDIAN_LANGS = {"Q5885": "Tamil", "Q8097": "Telugu", "Q36236": "Malayalam", "Q33673": "Kannada"}
+
+# id, name, emoji, tagline, question, verb, kind, scale, queries, cap, date precision ("year" | "day")
+CATEGORIES = [
+    dict(id="bollywood", name="Bollywood", emoji="🎬", tagline="Mughal-e-Azam se Pathaan tak",
+         question="Which movie released first?", verb="Released", kind="film", scale=1, cap=1300, per_decade=60, min_year=1931,
+         queries=[film("wdt:P495 wd:Q668; wdt:P364 wd:Q1568", 5)]),
+    dict(id="hollywood", name="Hollywood", emoji="🍿", tagline="From King Kong to Dune",
+         question="Which movie released first?", verb="Released", kind="film", scale=1, cap=1500, per_decade=60, min_year=1920,
+         queries=[film("wdt:P495 wd:Q30; wdt:P364 wd:Q1860", 25)]),
+    dict(id="south", name="South Cinema", emoji="🌴", tagline="Tamil · Telugu · Malayalam · Kannada",
+         question="Which movie released first?", verb="Released", kind="film", scale=1, cap=1000, per_decade=40, min_year=1931,
+         queries=[f"""SELECT ?item ?title ?date ?links ?lang WHERE {{
+            VALUES ?lang {{ {V(*INDIAN_LANGS)} }}
+            ?item wdt:P31 wd:Q11424; wdt:P495 wd:Q668; wdt:P364 ?lang; wdt:P577 ?date; wikibase:sitelinks ?links.
+            FILTER(?links >= 4) {EN} }}"""]),
+    dict(id="istars", name="Indian Film Stars", emoji="🌟", tagline="Who was born first?",
+         question="Who was born first?", verb="Born", kind="person", scale=1.2, cap=600, precision="day",
+         queries=[people(f"?item wdt:P27 wd:Q668; wdt:P106 ?occ. VALUES ?occ {{ {V('Q33999','Q10800557','Q10798782','Q2643890','Q2526255','Q36834')} }}", 15, ('Q82955','Q6625963'))], min_year=1890),
+    dict(id="icons", name="Global Icons", emoji="🎂", tagline="Legends, leaders, pop stars",
+         question="Who was born first?", verb="Born", kind="person", scale=2, cap=900, precision="day",
+         queries=[people("", 100)], min_year=1400,
+         drop=("Adolf Hitler","Joseph Stalin","Benito Mussolini","Pol Pot","Osama bin Laden","Saddam Hussein","Heinrich Himmler","Joseph Goebbels","Hermann Göring","Mao Zedong")),
+    dict(id="sports", name="Sports Stars", emoji="🏏", tagline="Cricketers, footballers, champions",
+         question="Who was born first?", verb="Born", kind="person", scale=1.2, cap=700, precision="day",
+         queries=[people("?item wdt:P106 wd:Q12299841.", 20, NOT_SPORT),
+                  people(f"?item wdt:P106 ?occ. VALUES ?occ {{ {V('Q937857','Q10833314','Q3665646','Q11513337','Q10841764','Q11338576','Q13141064','Q10873124','Q15306067','Q13381863','Q11774891','Q2066131')} }}", 50, NOT_SPORT)], min_year=1850),
+    dict(id="songs", name="Hit Songs", emoji="🎵", tagline="Which track dropped first?",
+         question="Which song came out first?", verb="Released", kind="thing", scale=1, cap=700,
+         queries=[things(["Q134556", "Q7366"], "P577", 22, sub=SUB_LABEL("P175")),
+                  things(["Q134556", "Q7366"], "P577", 3, extra="?item wdt:P495 wd:Q668.", sub=SUB_LABEL("P175"))], min_year=1920, no_year_titles=True),
+    dict(id="tv", name="TV Shows", emoji="📺", tagline="From Hum Log to Stranger Things",
+         question="Which show premiered first?", verb="Premiered", kind="film", scale=1, cap=800,
+         queries=[things(["Q5398426"], "P580", 35),
+                  things(["Q5398426"], "P580", 4, extra="?item wdt:P495 wd:Q668.")], no_year_titles=True),
+    dict(id="games", name="Video Games", emoji="🎮", tagline="Pong to Minecraft and beyond",
+         question="Which game came out first?", verb="Released", kind="film", scale=1, cap=600,
+         queries=[things(["Q7889"], "P577", 30)], no_year_titles=True),
+    dict(id="books", name="Books", emoji="📚", tagline="Classics, bestsellers, epics",
+         question="Which book came out first?", verb="Published", kind="film", scale=3, cap=600,
+         queries=[things(["Q7725634", "Q8261", "Q571", "Q47461344"], "P577", 40, extra="?item wdt:P50 ?author.", sub=SUB_LABEL("P50"))], min_year=1450, no_year_titles=True),
+    dict(id="landmarks", name="Landmarks", emoji="🏛️", tagline="Which was built first?",
+         question="Which was built first?", verb="Built", kind="thing", scale=6, cap=600,
+         queries=[things(["Q4989906", "Q41176", "Q12518", "Q12280", "Q2977", "Q16560", "Q23413", "Q44539",
+                          "Q32815", "Q11303", "Q57821", "Q57831", "Q842402", "Q160742", "Q483110", "Q1370598",
+                          "Q24398318", "Q16970", "Q179700", "Q4022", "Q33506"], "P571", 40)], min_year=-3000, no_year_titles=True),
+    dict(id="history", name="History", emoji="⚔️", tagline="Wars, battles, revolutions",
+         question="Which happened first?", verb="Happened", kind="thing", scale=8, cap=700,
+         queries=[things(["Q178561", "Q198", "Q10931", "Q131569", "Q103495", "Q1006311"], "P580", 35),
+                  things(["Q178561", "Q131569", "Q10931"], "P585", 35)], min_year=-1500, no_year_titles=True),
+    dict(id="brands", name="Brands & Companies", emoji="🏷️", tagline="Coca-Cola vs Tata vs Google",
+         question="Which was founded first?", verb="Founded", kind="thing", scale=2.5, cap=700,
+         queries=[things(["Q4830453", "Q6881511", "Q783794", "Q891723", "Q167037", "Q431289", "Q1058914"], "P571", 45, exclude_types=BAD_ORGS),
+                  things(["Q4830453", "Q6881511", "Q783794", "Q891723", "Q167037"], "P571", 15, extra="?item wdt:P17 wd:Q668.", exclude_types=BAD_ORGS)], min_year=1600, no_year_titles=True),
+    dict(id="science", name="Science & Space", emoji="🔭", tagline="Relativity vs the Higgs boson",
+         question="Which came first?", verb="Discovered / launched", kind="thing", scale=5, cap=500,
+         queries=[things(["Q11344"], "P575", 1),
+                  things(["Q26529", "Q40218", "Q752783", "Q5916"], "P619", 45)], min_year=1500, no_year_titles=True),
+    dict(id="tech", name="Inventions & Tech", emoji="💡", tagline="Printing press to ChatGPT",
+         question="Which came first?", verb="Came out", kind="thing", scale=3, cap=500,
+         queries=[things(["Q8076", "Q19723451", "Q35127", "Q620615", "Q7397", "Q166142", "Q1371849"], "P577", 40),
+                  things(["Q35127", "Q620615", "Q166142"], "P571", 45, exclude_types=("Q515", "Q1549591", "Q15284", "Q486972", "Q1093829"))], min_year=1400, no_year_titles=True),
+]
+
+def clean_title(t):
+    return re.sub(r"\s*\([^)]*\)$", "", t).strip()
+
+def parse_date(s):
+    """'1975-08-15T00:00:00Z' or '-0500-01-01T…' → (year, 'YYYY-MM-DD' or None)."""
+    m = re.match(r"^(-?)(\d+)-(\d\d)-(\d\d)", s)
+    if not m:
+        return None, None
+    y = int(m.group(2)) * (-1 if m.group(1) else 1)
+    return y, (f"{y:04d}-{m.group(3)}-{m.group(4)}" if y > 0 else None)
+
+def commons_path(url):
+    """Commons Special:FilePath URL → 'a/ab/File_name.jpg' (client builds the thumb URL)."""
+    name = urllib.parse.unquote(url.rsplit("/", 1)[-1]).replace(" ", "_")
+    if not re.search(r"\.(jpe?g|png|svg|gif|webp|tiff?)$", name, re.I):
+        return None
+    h = hashlib.md5(name.encode()).hexdigest()
+    return f"{h[0]}/{h[:2]}/{name}"
+
+def build(cat):
+    items = {}
+    for q in cat["queries"]:
+        rows = sparql(q)
+        print(f"  {cat['id']}: {len(rows)} rows")
+        for r in rows:
+            y, d = parse_date(r["date"])
+            if y is None or y > 2026:
+                continue
+            it = items.setdefault(r["item"], dict(wiki=r["title"], links=int(r["links"]), dates=[], img=None, sub=None))
+            it["dates"].append((y, d))
+            if r.get("img") and not it["img"]:
+                it["img"] = commons_path(r["img"])
+            if r.get("sub") and not it["sub"]:
+                it["sub"] = r["sub"]
+            if r.get("lang"):
+                it["sub"] = INDIAN_LANGS[r["lang"].rsplit("/", 1)[-1]]
+    today = __import__("datetime").date.today().isoformat()
+    drop = set(cat.get("drop", ()))
+    curated_titles = {r[0].lower() for r in curated.EXTRA.get(cat["id"], [])}
+    out = []
+    for qid, it in items.items():
+        y, d = min(it["dates"], key=lambda x: x[0])
+        full = min(x[1] or "" for x in it["dates"] if x[0] == y)
+        t = clean_title(it["wiki"])
+        if y < cat.get("min_year", -10000) or (full and full > today) or t in drop or t.lower() in curated_titles:
+            continue
+        if cat.get("no_year_titles") and re.search(r"\b(1[0-9]{3}|20[0-9]{2})\b", it["wiki"]):
+            continue
+        if cat.get("precision") != "day":
+            d = None
+        out.append(dict(qid=qid, **it, year=y, date=d))
+    if cat["kind"] == "person":
+        out = [o for o in out if o["date"]]
+    out.sort(key=lambda o: -o["links"])
+    # keep the most popular items, but make sure every decade has some representation
+    cap, keep = cat["cap"], []
+    if cat.get("per_decade"):
+        by_dec = defaultdict(list)
+        for o in out:
+            by_dec[o["year"] // 10].append(o)
+        seen = set()
+        for lst in by_dec.values():
+            for o in lst[: cat["per_decade"]]:
+                keep.append(o); seen.add(o["qid"])
+        for o in out:
+            if len(keep) >= cap:
+                break
+            if o["qid"] not in seen:
+                keep.append(o)
+    else:
+        keep = out[:cap]
+    # drop exact duplicate titles within a category (keeps the more popular one)
+    titles, final = set(), []
+    for o in sorted(keep, key=lambda o: -o["links"]):
+        t = clean_title(o["wiki"])
+        key = (t.lower(), o["year"]) if cat["kind"] == "film" else t.lower()
+        if key in titles:
+            continue
+        titles.add(key)
+        final.append(o)
+    return final
+
+def row(o):
+    title = clean_title(o["wiki"])
+    when = o["date"] or o["year"]
+    r = [title, when, o["wiki"] if o["wiki"] != title else 0, o["sub"] or 0, o["links"], o["img"] or 0]
+    while r and r[-1] == 0:
+        r.pop()
+    return r
+
+def main():
+    only = set(sys.argv[1:])
+    topics = []
+    for cat in CATEGORIES:
+        if only and cat["id"] not in only:
+            continue
+        print("building", cat["id"])
+        items = build(cat)
+        rows = [row(o) for o in items]
+        rows += curated.EXTRA.get(cat["id"], [])
+        meta = {k: cat[k] for k in ("id", "name", "emoji", "tagline", "question", "verb", "kind", "scale")}
+        meta["items"] = rows
+        topics.append(meta)
+        yrs = sorted(r[1] if isinstance(r[1], int) else int(r[1][:4]) for r in rows)
+        print(f"  → {len(rows)} items, {yrs[0]}–{yrs[-1]}")
+    body = ",\n".join(
+        "{" + ",".join(f"{json.dumps(k)}:{json.dumps(v, ensure_ascii=False)}" for k, v in t.items() if k != "items")
+        + ',"items":[\n' + ",\n".join(json.dumps(r, ensure_ascii=False) for r in t["items"]) + "]}"
+        for t in topics)
+    OUT.write_text(
+        "/* Generated by tools/build_data.py from Wikidata (CC0) + tools/curated.py. Do not edit by hand.\n"
+        " * Row: [title, year | 'YYYY-MM-DD', wikipediaTitle|0, subtitle|0, popularity, commonsImagePath] */\n"
+        f"window.WCF_DATA_VERSION = {json.dumps(__import__('datetime').date.today().isoformat())};\n"
+        "window.WCF_TOPICS = [\n" + body + "\n];\n", encoding="utf-8")
+    total = sum(len(t["items"]) for t in topics)
+    print(f"wrote {OUT} — {len(topics)} topics, {total} items, {OUT.stat().st_size // 1024} KB")
+
+if __name__ == "__main__":
+    main()

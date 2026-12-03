@@ -121,6 +121,8 @@ CATEGORIES = [
          question="Which came first?", verb="Came out", kind="thing", scale=3, cap=500,
          queries=[things(["Q8076", "Q19723451", "Q620615", "Q6368", "Q3220391", "Q9135", "Q1371849"], "P577", 35),
                   things(["Q620615", "Q6368", "Q3220391", "Q9135"], "P571", 35)], min_year=1400, no_year_titles=True),
+    dict(id="bsongs", name="Bollywood Songs", emoji="🎶", tagline="Lag Ja Gale to Kesariya",
+         question="Which song came out first?", verb="Released", kind="film", scale=1.5, cap=0, queries=[]),
 ]
 
 def clean_title(t):

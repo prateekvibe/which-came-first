@@ -378,3 +378,23 @@ EXTRA["world"] = [[t, y, w, s, 150] for t, y, w, s in [
 EXTRA["iicons"] = [
     ["Narendra Modi", "1950-09-17", 0, 0, 175],
 ]
+
+# ---- Version 4 additions (tools/curated_more.py) ----
+import curated_more as _m
+
+def _add(topic, rows, pop=150):
+    have = EXTRA.setdefault(topic, [])
+    seen = {r[0].lower() for r in have} | {str(r[2]).lower() for r in have if r[2]}
+    for t, y, w, s in rows:
+        if t.lower() in seen or (w and w.lower() in seen and topic in ("landmarks", "tv")):
+            continue
+        seen.add(t.lower())
+        if w and w != t:
+            seen.add(w.lower())
+        have.append([t, y, w if w != t else 0, s, pop])
+
+_add("india", _m.INDIA_MORE)
+_add("world", _m.WORLD_MORE)
+_add("bsongs", _m.BOLLYWOOD_SONGS)
+_add("landmarks", _m.LANDMARKS_MORE, 160)
+_add("tv", _m.INDIAN_TV_MORE, 120)

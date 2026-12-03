@@ -31,7 +31,7 @@
     ok: ["Mogambo khush hua! 😈", "Ekdum jhakaas!", "All is well! 🎉", "Bahut hard, bahut hard!", "Picture abhi baaki hai…"],
     no: ["Kitne aadmi the? 🔫", "Tareekh pe tareekh!", "Yeh haath mujhe de de, Thakur!", "Don't angry me! 😤", "Rishte mein toh hum… galat hain."],
   };
-  const FILMY_TOPICS = new Set(["bollywood", "south", "istars"]);
+  const FILMY_TOPICS = new Set(["bollywood", "south", "iicons"]);
 
   // ---------- data prep ----------
   const YEAR_MS = 365.2425 * 864e5;
@@ -89,12 +89,24 @@
   // ---------- images ----------
   const API = "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&origin=*&action=query&redirects=1" +
     "&prop=pageimages|pageprops&piprop=thumbnail&pithumbsize=500&pilicense=any&ppprop=disambiguation";
+  // Wikimedia only serves standard thumbnail widths (e.g. 250, 330, 500, 960); others return an error page.
   function commonsUrl(path) {
     const parts = path.split("/"), file = parts.pop();
-    let thumb = "400px-" + file;
+    let thumb = "500px-" + file;
     if (/\.svg$/i.test(file)) thumb += ".png";
     else if (/\.tiff?$/i.test(file)) thumb = "lossless-page1-400px-" + file + ".png";
     return `https://upload.wikimedia.org/wikipedia/commons/thumb/${parts.join("/")}/${encodeURIComponent(file)}/${encodeURIComponent(thumb)}`;
+  }
+  function commonsOriginal(path) {
+    const parts = path.split("/"), file = parts.pop();
+    return `https://upload.wikimedia.org/wikipedia/commons/${parts.join("/")}/${encodeURIComponent(file)}`;
+  }
+  async function articleImage(item) {
+    try {
+      const q = await wikiQuery("&titles=" + encodeURIComponent(item.wiki || item.title));
+      const pg = (q.pages || [])[0];
+      return (pg && pg.thumbnail && pg.thumbnail.source) || null;
+    } catch { return null; }
   }
   const imgWait = new Map();
   function slot(item) {
@@ -360,7 +372,14 @@
     img.alt = item.title;
     const done = () => poster.classList.remove("shimmer");
     img.onload = () => { img.classList.add("on"); done(); };
-    img.onerror = () => { img.remove(); done(); };
+    // fallbacks: thumbnail → original file (small images have no 500px thumb) → the article's lead image
+    const chain = item.img ? [() => commonsOriginal(item.img), () => articleImage(item)] : [];
+    img.onerror = async () => {
+      const next = chain.shift();
+      const src = next ? await next() : null;
+      if (el.dataset.item !== item.id) return;
+      if (src && src !== img.src) img.src = src; else if (chain.length) img.onerror(); else { img.remove(); done(); }
+    };
     imageFor(item).then((src) => {
       if (el.dataset.item !== item.id) return;
       if (src) img.src = src; else { img.remove(); done(); }
@@ -828,7 +847,7 @@
   });
 
   // Test hook for the console / automated checks.
-  window.WCF = { topics, MODES, buildRounds, specToCode, codeToSpec, net, get game() { return game; } };
+  window.WCF = { topics, MODES, buildRounds, specToCode, codeToSpec, net, commonsUrl, commonsOriginal, articleImage, get game() { return game; } };
 
   renderHome();
 })();

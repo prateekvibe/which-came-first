@@ -70,17 +70,18 @@ CATEGORIES = [
             VALUES ?lang {{ {V(*INDIAN_LANGS)} }}
             ?item wdt:P31 wd:Q11424; wdt:P495 wd:Q668; wdt:P364 ?lang; wdt:P577 ?date; wikibase:sitelinks ?links.
             FILTER(?links >= 4) {EN} }}"""]),
-    dict(id="istars", name="Indian Film Stars", emoji="🌟", tagline="Who was born first?",
-         question="Who was born first?", verb="Born", kind="person", scale=1.2, cap=600, precision="day",
-         queries=[people(f"?item wdt:P27 wd:Q668; wdt:P106 ?occ. VALUES ?occ {{ {V('Q33999','Q10800557','Q10798782','Q2643890','Q2526255','Q36834')} }}", 15, ('Q82955','Q6625963'))], min_year=1890),
-    dict(id="icons", name="Global Icons", emoji="🎂", tagline="Legends, leaders, pop stars",
+    dict(id="iicons", name="Indian Icons", emoji="🌟", tagline="Stars, legends, leaders, sports",
+         question="Who was born first?", verb="Born", kind="person", scale=1.5, cap=800, precision="day",
+         queries=[people("?item wdt:P27 wd:Q668.", 25),
+                  people("?item wdt:P27 wd:Q129286. FILTER NOT EXISTS { ?item wdt:P27 ?pk. VALUES ?pk { wd:Q843 wd:Q902 } }", 25)],
+         min_year=1800, drop=("George V", "George VI", "Edward VII", "Edward VIII", "Queen Victoria", "Victoria", "Nathuram Godse", "Veerappan", "Dawood Ibrahim", "Ajmal Kasab", "Phoolan Devi", "Charles Sobhraj")),
+    dict(id="icons", name="Global Icons", emoji="👑", tagline="Legends, leaders, pop stars",
          question="Who was born first?", verb="Born", kind="person", scale=2, cap=900, precision="day",
-         queries=[people("", 100)], min_year=1400,
+         queries=[people("FILTER NOT EXISTS { ?item wdt:P27 ?in. VALUES ?in { wd:Q668 wd:Q129286 } }", 100)], min_year=1400,
          drop=("Adolf Hitler","Joseph Stalin","Benito Mussolini","Pol Pot","Osama bin Laden","Saddam Hussein","Heinrich Himmler","Joseph Goebbels","Hermann Göring","Mao Zedong")),
-    dict(id="sports", name="Sports Stars", emoji="🏏", tagline="Cricketers, footballers, champions",
-         question="Who was born first?", verb="Born", kind="person", scale=1.2, cap=700, precision="day",
-         queries=[people("?item wdt:P106 wd:Q12299841.", 20, NOT_SPORT),
-                  people(f"?item wdt:P106 ?occ. VALUES ?occ {{ {V('Q937857','Q10833314','Q3665646','Q11513337','Q10841764','Q11338576','Q13141064','Q10873124','Q15306067','Q13381863','Q11774891','Q2066131')} }}", 50, NOT_SPORT)], min_year=1850),
+    dict(id="sports", name="Sports Stars", emoji="⚽", tagline="Footballers, tennis, F1, athletes",
+         question="Who was born first?", verb="Born", kind="person", scale=1.2, cap=600, precision="day",
+         queries=[people(f"?item wdt:P106 ?occ. VALUES ?occ {{ {V('Q937857','Q10833314','Q3665646','Q11513337','Q10841764','Q11338576','Q13141064','Q10873124','Q15306067','Q13381863','Q11774891','Q2066131')} }}", 50, NOT_SPORT)], min_year=1850),
     dict(id="songs", name="Hit Songs", emoji="🎵", tagline="Which track dropped first?",
          question="Which song came out first?", verb="Released", kind="thing", scale=1, cap=700,
          queries=[things(["Q134556", "Q7366"], "P577", 22, sub=SUB_LABEL("P175")),
@@ -101,10 +102,11 @@ CATEGORIES = [
          queries=[things(["Q4989906", "Q41176", "Q12518", "Q12280", "Q2977", "Q16560", "Q23413", "Q44539",
                           "Q32815", "Q11303", "Q57821", "Q57831", "Q842402", "Q160742", "Q483110", "Q1370598",
                           "Q24398318", "Q16970", "Q179700", "Q4022", "Q33506"], "P571", 40)], min_year=-3000, no_year_titles=True),
-    dict(id="history", name="History", emoji="⚔️", tagline="Wars, battles, revolutions",
-         question="Which happened first?", verb="Happened", kind="thing", scale=8, cap=700,
-         queries=[things(["Q178561", "Q198", "Q10931", "Q131569", "Q103495", "Q1006311"], "P580", 35),
-                  things(["Q178561", "Q131569", "Q10931"], "P585", 35)], min_year=-1500, no_year_titles=True),
+    dict(id="india", name="Indian History", emoji="🇮🇳", tagline="Plassey to Chandrayaan",
+         question="Which happened first?", verb="Happened", kind="thing", scale=4, cap=0, queries=[]),
+    dict(id="world", name="World History", emoji="🌍", tagline="Pyramids to the Moon landing",
+         question="Which happened first?", verb="Happened", kind="thing", scale=5, cap=120,
+         queries=[]),
     dict(id="brands", name="Brands & Companies", emoji="🏷️", tagline="Coca-Cola vs Tata vs Google",
          question="Which was founded first?", verb="Founded", kind="thing", scale=2.5, cap=700,
          queries=[things(["Q4830453", "Q6881511", "Q783794", "Q891723", "Q167037", "Q431289", "Q1058914"], "P571", 45, exclude_types=BAD_ORGS),
@@ -159,7 +161,8 @@ def build(cat):
                 it["sub"] = INDIAN_LANGS[r["lang"].rsplit("/", 1)[-1]]
     today = __import__("datetime").date.today().isoformat()
     drop = set(cat.get("drop", ()))
-    curated_titles = {r[0].lower() for r in curated.EXTRA.get(cat["id"], [])}
+    curated_titles = {r[0].lower() for r in curated.EXTRA.get(cat["id"], [])} | \
+                     {clean_title(r[2]).lower() for r in curated.EXTRA.get(cat["id"], []) if r[2]}
     out = []
     for qid, it in items.items():
         y, d = min(it["dates"], key=lambda x: x[0])
@@ -205,6 +208,27 @@ def build(cat):
         final.append(o)
     return final
 
+def with_images(rows):
+    """Attach a Commons photo (via the article's Wikidata item) to hand-picked rows."""
+    rows = [list(r) + [0] * (6 - len(r)) for r in rows]
+    titles = sorted({r[2] or r[0] for r in rows})
+    found = {}
+    for i in range(0, len(titles), 80):
+        vals = " ".join(json.dumps(t) + "@en" for t in titles[i:i + 80])
+        res = sparql(f"""SELECT ?title ?img WHERE {{ VALUES ?title {{ {vals} }}
+            ?art schema:name ?title; schema:isPartOf <https://en.wikipedia.org/>; schema:about ?item.
+            ?item wdt:P18 ?img }}""")
+        for r in res:
+            found.setdefault(r["title"], commons_path(r["img"]))
+    out = []
+    for r in rows:
+        r[5] = r[5] or found.get(r[2] or r[0]) or 0
+        while r and r[-1] == 0:
+            r.pop()
+        out.append(r)
+    print(f"  curated photos: {sum(1 for r in out if len(r) > 5)}/{len(out)}")
+    return out
+
 def row(o):
     title = clean_title(o["wiki"])
     when = o["date"] or o["year"]
@@ -222,7 +246,7 @@ def main():
         print("building", cat["id"])
         items = build(cat)
         rows = [row(o) for o in items]
-        rows += curated.EXTRA.get(cat["id"], [])
+        rows += with_images(curated.EXTRA.get(cat["id"], []))
         meta = {k: cat[k] for k in ("id", "name", "emoji", "tagline", "question", "verb", "kind", "scale")}
         meta["items"] = rows
         topics.append(meta)

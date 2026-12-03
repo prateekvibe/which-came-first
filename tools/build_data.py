@@ -94,7 +94,8 @@ CATEGORIES = [
          queries=[things(["Q7889"], "P577", 30)], no_year_titles=True),
     dict(id="books", name="Books", emoji="📚", tagline="Classics, bestsellers, epics",
          question="Which book came out first?", verb="Published", kind="film", scale=3, cap=600,
-         queries=[things(["Q7725634", "Q8261", "Q571", "Q47461344"], "P577", 40, extra="?item wdt:P50 ?author.", sub=SUB_LABEL("P50"))], min_year=1450, no_year_titles=True),
+         queries=[things(["Q7725634", "Q8261", "Q571", "Q47461344"], "P577", 40, extra="?item wdt:P50 ?author.", sub=SUB_LABEL("P50"))], min_year=1450, no_year_titles=True,
+         drop_re=r"Convention|Declaration|Charter|Treaty|Covenant|Constitution|Book of Mormon"),
     dict(id="landmarks", name="Landmarks", emoji="🏛️", tagline="Which was built first?",
          question="Which was built first?", verb="Built", kind="thing", scale=6, cap=600,
          queries=[things(["Q4989906", "Q41176", "Q12518", "Q12280", "Q2977", "Q16560", "Q23413", "Q44539",
@@ -107,15 +108,17 @@ CATEGORIES = [
     dict(id="brands", name="Brands & Companies", emoji="🏷️", tagline="Coca-Cola vs Tata vs Google",
          question="Which was founded first?", verb="Founded", kind="thing", scale=2.5, cap=700,
          queries=[things(["Q4830453", "Q6881511", "Q783794", "Q891723", "Q167037", "Q431289", "Q1058914"], "P571", 45, exclude_types=BAD_ORGS),
-                  things(["Q4830453", "Q6881511", "Q783794", "Q891723", "Q167037"], "P571", 15, extra="?item wdt:P17 wd:Q668.", exclude_types=BAD_ORGS)], min_year=1600, no_year_titles=True),
+                  f"""SELECT ?item ?title ?date ?links ?img WHERE {{
+            VALUES ?ex {{ wd:Q638550 wd:Q1376004 }} ?item wdt:P414 ?ex; wdt:P571 ?date; wikibase:sitelinks ?links.
+            FILTER(?links >= 8) OPTIONAL {{ ?item wdt:P18 ?img }} {EN} }}"""], min_year=1600, no_year_titles=True),
     dict(id="science", name="Science & Space", emoji="🔭", tagline="Relativity vs the Higgs boson",
          question="Which came first?", verb="Discovered / launched", kind="thing", scale=5, cap=500,
          queries=[things(["Q11344"], "P575", 1),
                   things(["Q26529", "Q40218", "Q752783", "Q5916"], "P619", 45)], min_year=1500, no_year_titles=True),
     dict(id="tech", name="Inventions & Tech", emoji="💡", tagline="Printing press to ChatGPT",
          question="Which came first?", verb="Came out", kind="thing", scale=3, cap=500,
-         queries=[things(["Q8076", "Q19723451", "Q35127", "Q620615", "Q7397", "Q166142", "Q1371849"], "P577", 40),
-                  things(["Q35127", "Q620615", "Q166142"], "P571", 45, exclude_types=("Q515", "Q1549591", "Q15284", "Q486972", "Q1093829"))], min_year=1400, no_year_titles=True),
+         queries=[things(["Q8076", "Q19723451", "Q620615", "Q6368", "Q3220391", "Q9135", "Q1371849"], "P577", 35),
+                  things(["Q620615", "Q6368", "Q3220391", "Q9135"], "P571", 35)], min_year=1400, no_year_titles=True),
 ]
 
 def clean_title(t):
@@ -163,6 +166,8 @@ def build(cat):
         full = min(x[1] or "" for x in it["dates"] if x[0] == y)
         t = clean_title(it["wiki"])
         if y < cat.get("min_year", -10000) or (full and full > today) or t in drop or t.lower() in curated_titles:
+            continue
+        if cat.get("drop_re") and re.search(cat["drop_re"], t):
             continue
         if cat.get("no_year_titles") and re.search(r"\b(1[0-9]{3}|20[0-9]{2})\b", it["wiki"]):
             continue

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Which Came First?</title>
-  <meta name="description" content="Two posters. One question. Which came first? A Bollywood, Hollywood, birthdays, science and tech timeline game." />
+  <meta name="description" content="Two cards. One question. Which came first? Bollywood, Hollywood, South cinema, stars, songs, history, brands and more. Play solo or against a friend." />
   <meta name="theme-color" content="#120a24" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,13 +13,19 @@
 </head>
 <body>
   <canvas id="confetti" aria-hidden="true"></canvas>
+  <button id="mute" class="mute icon-btn" aria-label="Toggle sound">🔊</button>
 
   <!-- HOME -->
   <main id="home" class="screen active">
     <header class="hero">
       <div class="logo">Which Came<br /><span>First?</span></div>
-      <p class="sub">Two picks. One timeline. Seven rounds that get nastier every step.</p>
+      <p class="sub">Two picks. One timeline. <b id="count">0</b> movies, stars, songs, events and inventions, getting nastier every round.</p>
     </header>
+
+    <div class="cta-row top">
+      <button id="daily" class="btn daily big">📅 Daily Challenge</button>
+      <button id="friends" class="btn duel big">👥 Play with a friend</button>
+    </div>
 
     <section>
       <h2 class="label">1 · Pick a topic</h2>
@@ -32,11 +38,62 @@
     </section>
 
     <div class="cta-row">
-      <button id="play" class="btn primary big">Play ▶</button>
-      <button id="daily" class="btn ghost big">📅 Daily Challenge</button>
+      <button id="play" class="btn primary big">Play solo ▶</button>
     </div>
     <p id="best" class="best"></p>
-    <p class="foot">Posters &amp; photos load live from Wikipedia · ← → keys work too</p>
+    <p class="foot">Data from Wikidata · posters &amp; photos load live from Wikipedia · ← → keys work too</p>
+  </main>
+
+  <!-- VERSUS LOBBY -->
+  <main id="versus" class="screen">
+    <div class="topbar"><button id="vsBack" class="icon-btn" aria-label="Back to menu">←</button><h1 class="vs-title">Play with a friend</h1></div>
+
+    <label class="field">Your name
+      <input id="pname" maxlength="16" placeholder="e.g. Prateek" autocomplete="nickname" />
+    </label>
+
+    <div class="pickers">
+      <label class="field">Topic <select id="vsTopicSel"></select></label>
+      <label class="field">Mode <select id="vsModeSel"></select></label>
+    </div>
+
+    <section class="panel">
+      <h2>⚡ Live match <small>same questions, same moment</small></h2>
+      <div class="row">
+        <button id="create" class="btn primary">Create room</button>
+        <span class="or">or</span>
+        <input id="joinCode" class="code-in" maxlength="12" placeholder="ROOM CODE" autocomplete="off" autocapitalize="characters" />
+        <button id="join" class="btn ghost">Join</button>
+      </div>
+      <div id="roomBox" class="room hidden">
+        <div class="room-code-lbl">Your room code</div>
+        <div id="roomCode" class="room-code">-----</div>
+        <button id="roomShare" class="btn ghost small">Share code 📤</button>
+      </div>
+      <div id="lobbyStatus" class="lobby-status"></div>
+      <div id="liveStart" class="live-start hidden">
+        <div class="row">
+          <label class="mini">Rounds
+            <select id="liveRounds"><option>7</option><option selected>10</option><option>15</option></select>
+          </label>
+          <button id="liveGo" class="btn primary">Start match ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>🎯 Challenge code <small>play anytime, compare scores</small></h2>
+      <p class="hint">Both of you get the exact same 7 questions. Paste a friend's code in the box above and tap Join.</p>
+      <button id="chMake" class="btn ghost">Create a challenge</button>
+      <div id="chBox" class="room hidden">
+        <div class="room-code-lbl">Challenge code</div>
+        <div id="chCode" class="room-code small"></div>
+        <div class="row center">
+          <button id="chShare" class="btn ghost small">Send to friend 📤</button>
+          <button id="chPlay" class="btn primary small">Play it now ▶</button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- GAME -->
@@ -52,6 +109,7 @@
       <h1 id="question" class="question"></h1>
     </div>
     <div class="timer"><div id="timerbar"></div></div>
+    <div id="opp" class="opp hidden"></div>
 
     <div class="arena">
       <button class="card" id="cardA" data-side="0"></button>
@@ -73,21 +131,28 @@
     <div class="result-card">
       <div id="rTopic" class="r-topic"></div>
       <div id="rTitle" class="r-title"></div>
+      <div id="rVs" class="r-vs hidden"></div>
       <div class="r-score"><span id="rScore">0</span><small>points</small></div>
       <div id="rRight" class="r-right"></div>
       <div id="rGrid" class="r-grid"></div>
       <div id="rBest" class="r-best"></div>
     </div>
     <div class="cta-row">
+      <button id="rematch" class="btn primary hidden">Rematch ↻</button>
       <button id="share" class="btn primary">Share 📤</button>
       <button id="again" class="btn ghost">Play again ↻</button>
       <button id="menu" class="btn ghost">Menu</button>
+    </div>
+    <div id="challengeBox" class="challenge">
+      <span>Dare a friend to play these exact questions:</span>
+      <b id="rCode" class="room-code small"></b>
+      <button id="rCodeCopy" class="btn ghost small">Send challenge 📤</button>
     </div>
     <h2 class="label center">Your timeline</h2>
     <ol id="recap" class="recap"></ol>
   </main>
 
-  <div id="toast" class="toast"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="data.js"></script>
   <script src="game.js"></script>
